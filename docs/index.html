@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Science Roadmap 2026</title>
+<meta name="description" content="Data Science Roadmap 2026 by Moataz Elmesmary: six career routes (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer, AI Engineer), 360+ free English & Arabic resources, and what Egyptian companies actually hire for.">
+<meta name="author" content="Moataz Elmesmary">
+<meta property="og:title" content="Data Science Roadmap 2026 · Moataz Elmesmary">
+<meta property="og:description" content="Pick a route, travel the constellation, tick off topics. 360+ English & Arabic resources.">
+<meta property="og:image" content="https://github.com/Moataz-Elmesmary.png?size=400">
+<meta name="theme-color" content="#05020f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23ff3d9a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305020f'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='11' fill='none' stroke='url(%23g)' stroke-width='3' transform='rotate(-25 32 32)'/%3E%3Ctext x='32' y='40' font-family='Arial Black,Arial' font-weight='900' font-size='22' text-anchor='middle' fill='%23fff'%3EME%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<div class="glow" id="glow" aria-hidden="true"></div>
+<a class="skip" href="#routes" data-i18n="skip">Skip to the roadmap</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero" aria-label="Moataz Elmesmary">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <defs><linearGradient id="lg-logo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient></defs>
+      <ellipse class="logo-orbit" cx="32" cy="32" rx="28" ry="11" fill="none" stroke="url(#lg-logo)" stroke-width="3" transform="rotate(-25 32 32)"/>
+      <circle class="logo-moon" cx="57" cy="20" r="3.5" fill="#ffd166"/>
+      <text x="32" y="40" text-anchor="middle">ME</text>
+    </svg>
+    <span class="brand-t"><b data-i18n="name">Moataz Elmesmary</b><small data-i18n="brand">Data Science Roadmap 2026</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#routes" data-i18n="navRoutes">Routes</a>
+    <a href="#market" data-i18n="navMarket">Job market</a>
+    <a href="#curriculum" data-i18n="navLearn">Curriculum</a>
+    <a href="#kit" data-i18n="navKit">Career kit</a>
+  </nav>
+  <button class="lang" id="lang" type="button">عربي</button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-txt" data-depth="0.25">
+      <p class="badge rv"><span class="pulse"></span><span data-i18n="badge">2026 edition · updated for the Egyptian job market</span></p>
+      <h1 class="rv"><span data-i18n="h1a">Data Science</span><span class="grad" data-i18n="h1b">Roadmap 2026</span></h1>
+      <p class="lede rv" data-i18n="lede">From zero to your first data job. Six career routes, real hiring requirements, and the best free English and Arabic resources, curated by Moataz Elmesmary.</p>
+      <div class="ctas rv">
+        <a class="btn-main" href="#routes" data-i18n="ctaStart">Start your route</a>
+        <a class="btn-ghost" href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.1l-6.1 3.5 1.5-6.8L2.2 9.2l6.9-.7z"/></svg><span data-i18n="ctaStar">Star on GitHub</span></a>
+      </div>
+      <dl class="hstats rv" id="hstats"></dl>
+    </div>
+
+    <div class="portal" aria-hidden="true">
+      <div class="ring r1" data-depth="0.9"><div class="spinner" style="--ps:30s"><i class="planet c"></i></div></div>
+      <div class="ring r2" data-depth="0.6"><div class="spinner rev" style="--ps:18s"><i class="planet m"></i></div><div class="spinner" style="--ps:26s"><i class="planet y"></i></div></div>
+      <div class="ring r3" data-depth="0.35"><div class="spinner" style="--ps:12s"><i class="planet v"></i></div></div>
+      <div class="orbiters" data-depth="0.75">
+        <span style="--a:0deg"><b>Python</b></span><span style="--a:60deg"><b>SQL</b></span><span style="--a:120deg"><b>Power BI</b></span>
+        <span style="--a:180deg"><b>Spark</b></span><span style="--a:240deg"><b>LLMs</b></span><span style="--a:300deg"><b>Docker</b></span>
+      </div>
+      <div class="me" data-depth="0.5">
+        <div class="me-halo"></div><div class="me-ring"></div>
+        <div class="me-face">
+          <img id="avatar" src="https://github.com/Moataz-Elmesmary.png?size=460" alt="" width="230" height="230">
+          <span class="mono">ME</span>
+        </div>
+      </div>
+      <p class="sig" data-depth="0.4"><span data-i18n="by">curated by</span> <b data-i18n="name">Moataz Elmesmary</b></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#routes" aria-label="Scroll"><i></i></a>
+</section>
+
+<section class="band" id="routes">
+  <div class="sec-head rv">
+    <h2 data-i18n="routesTitle">Pick your route through the data universe</h2>
+    <p data-i18n="routesLede">Each route is a constellation of stops in the order to learn them. Select a star to open its resources; tick it off when you are done. Progress stays in this browser.</p>
+  </div>
+  <div class="tracks rv" id="tracks" role="group" aria-label="Career routes"></div>
+  <div class="sheet rv" data-tilt-soft>
+    <div class="sheet-top">
+      <dl class="figs" id="figs"></dl>
+      <button class="ghost" id="reset" type="button" data-i18n="reset">Reset progress</button>
+    </div>
+    <div class="fig" id="fig"><svg id="mapsvg" role="img" aria-label="Roadmap"></svg></div>
+    <div class="legend">
+      <span class="lg"><i class="sw p1"></i><span data-i18n="ph1">Foundations</span></span>
+      <span class="lg"><i class="sw p2"></i><span data-i18n="ph2">Core</span></span>
+      <span class="lg"><i class="sw p3"></i><span data-i18n="ph3">Advanced</span></span>
+      <span class="lg"><i class="sw dn"></i><span data-i18n="legendDone">Done</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="market">
+  <div class="sec-head rv">
+    <h2 data-i18n="marketTitle">What Egyptian companies actually hire for</h2>
+    <p data-i18n="marketLede">A snapshot of public job posts in Egypt (Wuzzuf, Glassdoor, Bayt, Indeed), December 2026. Must-haves first, then what gives you the edge.</p>
+  </div>
+  <div class="market" id="marketCards"></div>
+  <p class="note rv" data-i18n="marketNote">Requirements change fast: always read the latest posts for the exact role and company you want.</p>
+</section>
+
+<section class="band" id="curriculum">
+  <div class="sec-head rv">
+    <h2 data-i18n="learnTitle">The full curriculum</h2>
+    <p data-i18n="learnLede">Every topic and every resource. Search, filter, and tick topics off as you finish them.</p>
+  </div>
+  <div class="tools rv">
+    <label class="search"><span class="vh" data-i18n="searchL">Search</span>
+      <input id="q" type="search" autocomplete="off" placeholder="Search…">
+    </label>
+    <select id="kind" aria-label="Resource type"></select>
+    <label class="chip"><input type="checkbox" id="f-ar"><span data-i18n="fAr">Arabic</span></label>
+    <label class="chip"><input type="checkbox" id="f-free"><span data-i18n="fFree">Free only</span></label>
+    <label class="chip"><input type="checkbox" id="f-new"><span data-i18n="fNew">New in 2026</span></label>
+    <label class="chip"><input type="checkbox" id="f-mine"><span data-i18n="fMine">Only my route</span></label>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="phases"></div>
+</section>
+
+<section class="band" id="new">
+  <div class="sec-head rv">
+    <h2 data-i18n="newTitle">What's new in the 2026 edition</h2>
+    <p data-i18n="newLede">The field moved fast. Here is what changed since the last big update.</p>
+  </div>
+  <div class="news" id="news"></div>
+</section>
+
+<section class="band" id="kit">
+  <div class="sec-head rv">
+    <h2 data-i18n="kitTitle">Career kit</h2>
+    <p data-i18n="kitLede">Projects, competitions, interviews, CVs and podcasts: everything around the learning itself.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-me">
+      <div class="foot-av"><img id="avatar2" src="https://github.com/Moataz-Elmesmary.png?size=200" alt="" width="84" height="84"><span class="mono">ME</span></div>
+      <div>
+        <p class="f-name" data-i18n="name">Moataz Elmesmary</p>
+        <p class="f-sub" data-i18n="footBy">Curator of the Data Science Roadmap. MIT licensed, free forever.</p>
+      </div>
+    </div>
+    <p class="f-big" data-i18n="footBig">Found it useful? Star the repo so more people find it.</p>
+    <nav class="f-links" aria-label="Links">
+      <a href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap">GitHub</a>
+      <a href="https://www.linkedin.com/in/MoatazElmesmary/">LinkedIn</a>
+      <a href="https://www.facebook.com/MoatazElmesmary/">Facebook</a>
+      <a href="https://twitter.com/MoatazElmesmary">X</a>
+      <a href="https://www.youtube.com/watch?v=HbIPJuvzRLk" data-i18n="fVideo">Roadmap video</a>
+      <a href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/issues/new" data-i18n="fSuggest">Suggest a resource</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-in">
+    <div class="dlg-top">
+      <span class="pchip" id="dlg-ph"></span>
+      <button class="x" id="dlg-x" type="button" aria-label="Close">×</button>
+    </div>
+    <h2 id="dlg-t"></h2>
+    <p id="dlg-d"></p>
+    <p class="build" id="dlg-b"></p>
+    <div id="dlg-r"></div>
+    <div class="dlg-foot">
+      <button class="ghost" id="dlg-prev" type="button"></button>
+      <button class="btn" id="dlg-done" type="button"></button>
+      <button class="ghost" id="dlg-next" type="button"></button>
+    </div>
+  </div>
+</dialog>
+
+<script src="data.js"></script>
+<script src="cosmos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

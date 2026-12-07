@@ -1,0 +1,35 @@
+name: Suggest a resource
+description: Recommend a course, book, video or tool for the roadmap
+labels: [resource]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Resource title
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options: [Workspace & Git, Python, Excel, Statistics, Probability, SQL, pandas / NumPy, Data cleaning, Visualization & EDA, Dashboards, BI development (DAX, SSIS, SSAS, Fabric), Data warehousing, Linux & Docker, Cloud (Azure, AWS, GCP), Spark & Databricks, Math for ML, Machine learning, Feature engineering, Inferential & Bayesian stats, A/B testing & causal inference, Time series, Web scraping & APIs, Deep learning, PyTorch / TensorFlow, NLP, LLMs, AI engineering, Deployment, MLOps, Pipelines (Airflow, dbt), Streaming (Kafka), Advanced ML, Career kit (projects, interviews, CV, podcasts)]
+    validations:
+      required: true
+  - type: checkboxes
+    id: flags
+    attributes:
+      label: Details
+      options:
+        - label: It is in Arabic
+        - label: It is free
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it good? Who is it for?

@@ -1,0 +1,38 @@
+name: Check links
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # every Monday
+  workflow_dispatch:
+  pull_request:
+    paths: ["README.md", "docs/**"]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check links in the README and the site data
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 30 --max-retries 2
+            --accept 200,201,202,203,204,206,301,302,303,307,308,403,429,999
+            --exclude-path Books
+            README.md docs/data.js
+          output: lychee/out.md
+          fail: false
+
+      - name: Open an issue with broken links (weekly run only)
+        if: steps.lychee.outputs.exit_code != 0 && github.event_name == 'schedule'
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links report
+          content-filepath: lychee/out.md
+          labels: broken-links

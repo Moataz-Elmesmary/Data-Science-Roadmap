@@ -1,10 +1,12 @@
-A complete guide to (Data Science, ML and Data Analysis) in 2022 without any background in the field.
+A complete guide to (Data Science, ML, AI Engineering, Data Analysis and Data Engineering) in 2026 without any background in the field.
 
 Free Self-Learning Roadmap from A to Z for anyone interested in breaking into this field!
 
 📌Roadmap: https://github.com/Moataz-Elmesmary/Data-Science-Roadmap
+📌Interactive version (English & Arabic): https://moataz-elmesmary.github.io/Data-Science-Roadmap/
 
 It provides :
+- 6 career routes: Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer, AI Engineer, plus what Egyptian companies hire for in each.
 - Best resources (En/Ar)
 - Best Books (All Free!)
 - Most recommended Lectures/Courses by well-known seniors/professors.
@@ -14,8 +16,10 @@ It provides :
 - CV/Resume Guide - Tips - Templates.
 - Competitions full guidance.
 - Data Analysis Recommendations.
-- Data Engineering Recommendations.
-- Data about Ai/ML/Data Companies in Egypt.
+- BI Developer Recommendations (DAX, Power Query, SSIS/SSAS, Fabric).
+- Data Engineering Recommendations (Docker, Azure, Spark, Databricks, Airflow, dbt, Kafka).
+- Data about AI/ML/Data Companies in Egypt.
+- NEW: LLMs, RAG, agents & evals, A/B testing & causal inference, modern data engineering.
 
 Let me know if I missed any good resources!
 This guide is regularly updated.
