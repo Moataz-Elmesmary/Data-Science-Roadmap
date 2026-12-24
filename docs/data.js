@@ -641,6 +641,40 @@ window.ROADMAP = {
 
   /* What Egyptian job posts actually ask for: a snapshot of public listings
      (Wuzzuf, Glassdoor, Bayt, Indeed, FoundIt), December 2026. Refresh it every few months. */
+  // skills named in the job posts: [name, group, topic to learn it from, roles that must have it, roles where it is a plus]
+  skillGroups: { base: ["Core", "الأساس"], bi: ["BI & reporting", "الـ BI والتقارير"], eng: ["Data engineering", "هندسة البيانات"], ml: ["Statistics & ML", "الإحصاء وتعلّم الآلة"], ai: ["AI engineering", "هندسة الـ AI"] },
+  skills: [
+    ["SQL", "base", "sql", "da bi de ds", ""],
+    ["Python", "base", "python", "de ds aie", "da"],
+    ["Data modelling", "base", "dwh", "bi de", "da"],
+    ["Docker", "base", "linux", "", "de ds"],
+    ["Advanced Excel", "bi", "excel", "da", ""],
+    ["Power BI / Tableau", "bi", "bi", "da bi", ""],
+    ["DAX", "bi", "bidev", "bi", "da"],
+    ["Power Query (M)", "bi", "bidev", "da", "bi"],
+    ["Looker Studio", "bi", "bi", "", "da"],
+    ["SSIS", "bi", "bidev", "", "bi"],
+    ["SSAS Tabular", "bi", "bidev", "", "bi"],
+    ["PL-300", "bi", "bidev", "", "bi"],
+    ["Azure Data Factory", "eng", "cloud", "de", "bi"],
+    ["Spark / Databricks", "eng", "spark", "de", ""],
+    ["Microsoft Fabric", "eng", "bidev", "", "bi de"],
+    ["Airflow", "eng", "pipelines", "", "de"],
+    ["dbt", "eng", "pipelines", "", "de"],
+    ["Kafka", "eng", "streaming", "", "de"],
+    ["Snowflake", "eng", "spark", "", "de"],
+    ["Statistics", "ml", "stats", "ds", "da"],
+    ["ML fundamentals", "ml", "ml", "ds", ""],
+    ["A/B testing", "ml", "experiments", "", "ds"],
+    ["Model deployment", "ml", "deploy", "", "ds"],
+    ["Cloud ML", "ml", "cloud", "", "ds aie"],
+    ["PyTorch", "ml", "frameworks", "", "aie"],
+    ["MLOps", "ml", "mlops", "", "aie"],
+    ["LLM apps: RAG & tools", "ai", "aieng", "aie", "ds"],
+    ["Embeddings & vector search", "ai", "aieng", "aie", ""],
+    ["Agents", "ai", "aieng", "", "aie"],
+    ["LLM evaluation", "ai", "aieng", "", "aie"]
+  ],
   market: [
     { role: "Data Analyst", ar: "محلل بيانات",
       must: ["SQL", "Advanced Excel + Power Query", "Power BI or Tableau"],

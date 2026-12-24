@@ -1,581 +1,343 @@
-/* Data Science Roadmap 2026: routes map, market, curriculum and progress tracking. No build step, no dependencies. */
+/* Page logic: routes, progress, skills check and library. Content lives in data.js, the 3D scene in space.js. No build step. */
 {
   const D = window.ROADMAP;
   const T = Object.fromEntries(D.topics.map(t => [t.id, t]));
   const $ = s => document.querySelector(s);
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const COS = window.COSMOS || { burst() {}, reveal() {}, PAL: [] };
-
-  const KIND = {
-    v: ["Video", "فيديو"], c: ["Course", "كورس"], b: ["Book", "كتاب"],
-    a: ["Article / docs", "مقال / دوكس"], x: ["Practice", "تمرين"], t: ["Tool", "أداة"]
-  };
+  const KIND = { v: ["Video", "فيديو"], c: ["Course", "كورس"], b: ["Book", "كتاب"], a: ["Article", "مقال"], x: ["Practice", "تمرين"], t: ["Tool", "أداة"] };
 
   const S = {
     en: {
-      skip: "Skip to the roadmap", name: "Moataz Elmesmary", brand: "Data Science Roadmap 2026",
-      navRoutes: "Routes", navMarket: "Job market", navLearn: "Curriculum", navKit: "Career kit",
-      langBtn: "عربي", langAria: "التبديل إلى العربية", title: "Data Science Roadmap 2026 · Moataz Elmesmary",
-      badge: "2026 edition · built on what Egyptian companies hire for",
+      skip: "Skip to the roadmap", name: "Moataz Elmesmary", navJourney: "Roadmap", navCheck: "Skills check", navLib: "Resources", lang: "عربي", langAria: "التبديل إلى العربية",
       h1a: "Data Science", h1b: "Roadmap 2026",
-      lede: "From zero to your first data job. Six career routes, real hiring requirements from the Egyptian market, and the best free English and Arabic resources.",
-      ctaStart: "Start your route", ctaStar: "Star on GitHub", by: "curated by",
-      hRes: "resources", hTopics: "topics", hRoutes: "career routes", hAr: "in Arabic",
-      routesTitle: "Pick your route through the data universe",
-      routesLede: "Each route is a constellation of stops in the order to learn them. Select a star to open its resources and tick it off when you are done. Progress stays in this browser.",
-      fStops: "stops", fWeeks: "weeks at ~10 h/week", fDone: "complete",
-      ph1: "Foundations", ph2: "Core", ph3: "Advanced", legendDone: "Done",
-      reset: "Reset progress", resetSure: "Click again to reset", here: "You are here",
-      marketTitle: "What Egyptian companies actually hire for",
-      marketLede: "A snapshot of public job posts in Egypt (Wuzzuf, Glassdoor, Bayt, Indeed), December 2026. Must-haves first, then what gives you the edge.",
-      marketNote: "Requirements change fast: always read the latest posts for the exact role and company you want.",
-      must: "Must have", plus: "Gives you the edge",
-      learnTitle: "The full curriculum", learnLede: "Every topic and every resource. Search, filter, and tick topics off as you finish them.",
-      searchL: "Search resources", search: "Search: Spark, DAX, PyTorch, Arabic…", allTypes: "All types",
-      fAr: "Arabic", fFree: "Free only", fNew: "New in 2026", fMine: "Only my route",
-      showing: "Showing {n} of {m} resources", none: "Nothing matches. Try removing a filter.",
-      build: "Build", wk: "wk", weeks: "weeks", res: "resources", markDone: "Mark as done", isDone: "Done, undo",
-      prev: "Previous", next: "Next", close: "Close", tagPaid: "Paid", tagNew: "New", stop: "Stop", of: "of",
-      newTitle: "What's new in the 2026 edition", newLede: "The field moved fast. Here is what changed since the last big update.",
-      kitTitle: "Career kit", kitLede: "Projects, competitions, interviews, CVs and podcasts: everything around the learning itself.",
-      footBy: "Curator of the Data Science Roadmap. MIT licensed, free forever.",
-      footBig: "Found it useful? Star the repo so more people find it.",
-      fVideo: "Roadmap video", fSuggest: "Suggest a resource",
-      news: [
-        ["BI Developer & Data Engineer routes rebuilt", "DAX, Power Query, SSIS, SSAS and Fabric for BI; Azure Data Factory, Spark, Databricks, Airflow, dbt, Kafka and Docker for data engineering, matching Egyptian job posts."],
-        ["An AI engineer route", "LLMs from scratch, fine-tuning, RAG, embeddings and vector search, agents with tool calling and MCP, and evaluating LLM apps."],
-        ["Real market requirements", "Each role shows what companies in Egypt list as must-have and nice-to-have, so you learn what gets interviews."],
-        ["Modern tooling & experiments", "VS Code, uv, Polars, DuckDB, cloud certificates, A/B testing and causal inference. Atom was retired in 2022."]
-      ]
+      lede: "From zero to your first data job. Six career routes, the best free resources in English and Arabic, and what companies in Egypt really ask for.",
+      start: "Start the journey", cont: "Continue: {t}", quizCta: "Help me choose a route", by: "Curated by",
+      wk: n => n + (n === 1 ? " week" : " weeks"), mo: n => `about ${n} months`, ph: ["", "Foundations", "Core", "Advanced"], stop: "Stop {i} of {n}",
+      first: "Start with this", build: "Project", more: "Other resources ({n})", mark: "I finished this", marked: "Finished. Undo", prev: "Previous stop", next: "Next stop",
+      prog: "<b>{d}</b> of {n} finished", hours: "Hours a week", finish: "Finish around <b>{m}</b>", allDone: "Route complete", reset: "Reset progress", sure: "Reset everything?",
+      toast: "{t} finished", undo: "Undo", tRoute: "You finished the whole route",
+      checkT: "How close are you to the job?", checkL: "Tick what you already know. The bars show how much of each role's list you cover, based on public job posts in Egypt (Wuzzuf, Glassdoor, Bayt, Indeed), December 2026.",
+      must: "{k} of {n} must-haves", miss: "Missing: ", ready: "You have every must-have. Next, what sets you apart: ", full: "You cover the whole list.", go: "Open this route",
+      libT: "Every resource, one place", libL: "{r} resources across {t} topics, plus projects, competitions, interview prep and CV help.", search: "Search", ph_q: "Search: Spark, DAX, interview…",
+      fAr: "Arabic", fFree: "Free only", fNew: "New in 2026", topic: "Topic", kit: "Career kit", none: "Nothing matches. Remove a filter or try another word.",
+      paid: "Paid", fresh: "New", ar: "Arabic", aBy: "The person behind this roadmap",
+      aTxt: "The roadmap is free and open source under the MIT licence. If it helped you, star it so it reaches someone else who is just starting.",
+      star: "Star on GitHub", video: "Roadmap video", suggest: "Suggest a resource", close: "Close",
+      quiz: [
+        ["What sounds most like you?", ["Turning numbers into decisions for a business", "Building systems that move and store data", "Maths, patterns and predictions", "Building products powered by AI"]],
+        ["How do you feel about writing code?", ["As little as possible", "Happy to learn it", "I love it"]],
+        ["How soon do you want to be applying?", ["In about half a year", "I can give it a year"]]
+      ],
+      fit: "Your best fit: {t}", second: "Close second: {t}", take: "Take this route", again: "Start over"
     },
     ar: {
-      skip: "انتقل للخريطة", name: "معتز المسماري", brand: "خارطة علم البيانات 2026",
-      navRoutes: "المسارات", navMarket: "سوق الشغل", navLearn: "المنهج", navKit: "عدّة الشغل",
-      langBtn: "English", langAria: "Switch to English", title: "خارطة طريق علم البيانات 2026 · معتز المسماري",
-      badge: "نسخة 2026 · مبنية على اللي الشركات في مصر بتطلبه",
+      skip: "انتقل للخارطة", name: "معتز المسماري", navJourney: "الخارطة", navCheck: "اختبر مهاراتك", navLib: "المصادر", lang: "English", langAria: "Switch to English",
       h1a: "خارطة طريق", h1b: "علم البيانات 2026",
-      lede: "من الصفر لحد أول شغلانة في الداتا. ستة مسارات وظيفية، ومتطلبات توظيف حقيقية من السوق المصري، وأحسن المصادر المجانية بالعربي والإنجليزي.",
-      ctaStart: "ابدأ مسارك", ctaStar: "Star على GitHub", by: "إعداد",
-      hRes: "مصدر", hTopics: "موضوع", hRoutes: "مسارات وظيفية", hAr: "بالعربي",
-      routesTitle: "اختار مسارك في كون الداتا",
-      routesLede: "كل مسار عبارة عن كوكبة محطات بالترتيب اللي تتعلمها بيه. دوس على أي نجمة تفتح مصادرها، وعلّم عليها لما تخلصها. تقدّمك بيتحفظ على المتصفح ده.",
-      fStops: "محطة", fWeeks: "أسبوع (١٠ ساعات أسبوعيًا)", fDone: "خلصت",
-      ph1: "الأساسيات", ph2: "المتوسط", ph3: "المتقدم", legendDone: "خلصت",
-      reset: "امسح التقدم", resetSure: "دوس تاني للتأكيد", here: "إنت هنا",
-      marketTitle: "الشركات في مصر بتوظف على إيه فعلًا",
-      marketLede: "لقطة من إعلانات الشغل المنشورة في مصر (Wuzzuf و Glassdoor و Bayt و Indeed)، ديسمبر 2026. الأساسيات الأول، وبعدها اللي يميزك.",
-      marketNote: "المتطلبات بتتغير بسرعة: اقرا دايمًا أحدث الإعلانات للوظيفة والشركة اللي عايزها.",
-      must: "لازم", plus: "يميزك",
-      learnTitle: "المنهج كامل", learnLede: "كل موضوع وكل مصدر. ابحث، فلتر، وعلّم على المواضيع اللي بتخلصها.",
-      searchL: "ابحث في المصادر", search: "ابحث: Spark، DAX، PyTorch، عربي…", allTypes: "كل الأنواع",
-      fAr: "عربي", fFree: "المجاني بس", fNew: "جديد 2026", fMine: "مساري بس",
-      showing: "معروض {n} من {m} مصدر", none: "مفيش نتايج. جرّب تشيل فلتر.",
-      build: "ابني", wk: "أسبوع", weeks: "أسابيع", res: "مصادر", markDone: "علّم إنك خلصته", isDone: "خلصته، تراجع",
-      prev: "السابق", next: "التالي", close: "إغلاق", tagPaid: "مدفوع", tagNew: "جديد", stop: "محطة", of: "من",
-      newTitle: "الجديد في نسخة 2026", newLede: "المجال بيجري. ده اللي اتغير من آخر تحديث كبير.",
-      kitTitle: "عدّة الشغل", kitLede: "مشاريع ومسابقات وانترفيوهات وسي في وبودكاستات: كل اللي حوالين التعلّم نفسه.",
-      footBy: "صاحب خارطة طريق علم البيانات. رخصة MIT، ومجانية على طول.",
-      footBig: "لو استفدت، اعمل Star للريبو عشان يوصل لناس أكتر.",
-      fVideo: "فيديو شرح الخارطة", fSuggest: "اقترح مصدر",
-      news: [
-        ["مسارات BI Developer و Data Engineer اتبنت من جديد", "DAX و Power Query و SSIS و SSAS و Fabric للـ BI، و Azure Data Factory و Spark و Databricks و Airflow و dbt و Kafka و Docker لهندسة البيانات، على حسب إعلانات الشغل في مصر."],
-        ["مسار مهندس ذكاء اصطناعي", "الـ LLMs من الصفر، الـ Fine-tuning، و RAG، والـ Embeddings والبحث المتجهي، والـ Agents و MCP، وتقييم تطبيقات الـ LLM."],
-        ["متطلبات السوق الحقيقية", "كل وظيفة موضح فيها الشركات في مصر بتطلب إيه كأساسي وإيه كميزة، عشان تتعلم اللي بيجيب انترفيوهات."],
-        ["أدوات حديثة وتجارب", "VS Code و uv و Polars و DuckDB وشهادات الكلاود و A/B Testing والاستدلال السببي. محرر Atom اتقفل سنة 2022."]
-      ]
+      lede: "من الصفر لحد أول شغلانة في الداتا. ستة مسارات وظيفية، وأحسن المصادر المجانية بالعربي والإنجليزي، واللي الشركات في مصر بتطلبه فعلًا.",
+      start: "ابدأ الرحلة", cont: "كمّل: {t}", quizCta: "ساعدني أختار مسار", by: "إعداد",
+      wk: n => n === 1 ? "أسبوع واحد" : n === 2 ? "أسبوعين" : n <= 10 ? n + " أسابيع" : n + " أسبوع", mo: n => `حوالي ${n} ${n <= 10 ? "شهور" : "شهر"}`, ph: ["", "الأساسيات", "المتوسط", "المتقدم"], stop: "المحطة {i} من {n}",
+      first: "ابدأ بده", build: "المشروع", more: "مصادر تانية ({n})", mark: "خلصت المحطة دي", marked: "خلصتها. تراجع", prev: "المحطة السابقة", next: "المحطة التالية",
+      prog: "خلصت <b>{d}</b> من {n}", hours: "ساعات في الأسبوع", finish: "هتخلص تقريبًا في <b>{m}</b>", allDone: "خلصت المسار", reset: "امسح التقدم", sure: "تمسح كل حاجة؟",
+      toast: "خلصت {t}", undo: "تراجع", tRoute: "خلصت المسار كله",
+      checkT: "فاضلك قد إيه على الشغلانة؟", checkL: "علّم على اللي بتعرفه. كل شريط بيوضح إنت مغطي قد إيه من المطلوب في كل وظيفة، على حسب إعلانات شغل منشورة في مصر (Wuzzuf و Glassdoor و Bayt و Indeed)، ديسمبر 2026.",
+      must: "{k} من {n} أساسيات", miss: "ناقصك: ", ready: "معاك كل الأساسيات. اللي يميزك بعد كده: ", full: "إنت مغطي كل المطلوب.", go: "افتح المسار ده",
+      libT: "كل المصادر في مكان واحد", libL: "{r} مصدر في {t} موضوع، ومعاهم مشاريع ومسابقات وتحضير للانترفيو والسي في.", search: "ابحث", ph_q: "ابحث: Spark، DAX، انترفيو…",
+      fAr: "عربي", fFree: "المجاني بس", fNew: "جديد في 2026", topic: "الموضوع", kit: "عدّة الشغل", none: "مفيش نتايج. شيل فلتر أو جرّب كلمة تانية.",
+      paid: "مدفوع", fresh: "جديد", ar: "عربي", aBy: "صاحب الخارطة",
+      aTxt: "الخارطة مجانية ومفتوحة المصدر برخصة MIT. لو فادتك، اعملها Star عشان توصل لحد تاني لسه بيبدأ.",
+      star: "Star على GitHub", video: "فيديو شرح الخارطة", suggest: "اقترح مصدر", close: "إغلاق",
+      quiz: [
+        ["إيه أقرب حاجة ليك؟", ["أحوّل الأرقام لقرارات تفيد الشغل", "أبني أنظمة بتنقل الداتا وتخزنها", "رياضيات وأنماط وتوقعات", "أبني منتجات شغالة بالـ AI"]],
+        ["علاقتك بالكود إيه؟", ["أقل كود ممكن", "معنديش مانع أتعلمه", "بحبه"]],
+        ["عايز تبدأ تقدّم على شغل إمتى؟", ["بعد حوالي نص سنة", "أقدر أديها سنة"]]
+      ],
+      fit: "أنسب مسار ليك: {t}", second: "وقريب منه: {t}", take: "اختار المسار ده", again: "من الأول"
     }
   };
+  // points each quiz answer gives to a route
+  const PTS = [
+    [{ da: 3, bi: 2.5 }, { de: 3, bi: 1 }, { ds: 3, mle: 2 }, { aie: 3, mle: 2 }],
+    [{ da: 1.5, bi: 2 }, { ds: 1, da: 1, bi: .5, de: .5 }, { de: 1.5, mle: 1.5, aie: 1.5, ds: .5 }],
+    [{ da: 1.5, bi: 1, de: .5 }, { ds: 1, mle: 1, aie: 1, de: .5 }]
+  ];
+  const ROLE_TRACK = ["da", "bi", "de", "ds", "aie"];   // same order as D.market
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem("dsr26." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("dsr26." + k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
   };
-
   let lang = store.get("lang", (navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
+  if (!S[lang]) lang = "en";
   let trackId = store.get("track", "ds");
-  if (!D.tracks.some(t => t.id === trackId)) trackId = D.tracks[0].id;
+  if (!D.tracks.some(t => t.id === trackId)) trackId = "ds";
   const done = new Set(store.get("done", []).filter(id => T[id]));
-  const openSet = new Set();
-  const filt = { q: "", ar: false, free: false, fresh: false, mine: false, kind: "" };
+  const known = new Set(store.get("skills", []));
+  let hours = store.get("hours", 10);
+  let cur = 0, libId = "python";
+  const filt = { q: "", ar: false, free: false, fresh: false };
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const tr = k => (S[lang][k] ?? S.en[k]);
-  const nm = o => (lang === "ar" ? o.ar : o.en);
-  const desc = t => (lang === "ar" ? t.dar : t.den);
-  const bld = t => (lang === "ar" ? t.bar : t.ben);
-  const flags = r => (r[3] || "").split(" ").filter(Boolean);
-  const track = () => D.tracks.find(t => t.id === trackId);
-  const phaseName = p => tr("ph" + p);
-  const saveDone = () => store.set("done", [...done]);
-  const SEP = " · ";
+  const tr = (k, v) => { let s = S[lang][k]; for (const x in v || {}) s = s.replace(`{${x}}`, v[x]); return s; };
+  const ar = () => lang === "ar";
+  const nm = o => ar() ? o.ar : o.en, desc = o => ar() ? o.dar : o.den;
+  const track = id => D.tracks.find(t => t.id === (id || trackId));
+  const has = (r, f) => (r[3] || "").split(" ").includes(f);
+  const weeksOf = t => t.route.reduce((s, id) => s + T[id].weeks, 0);
+  const firstOpen = () => { const i = track().route.findIndex(id => !done.has(id)); return i < 0 ? track().route.length - 1 : i; };
+  const ICON = { out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>' };
 
-  /* ---------- count-up numbers ---------- */
-  function countUp(el, to, suffix) {
-    const from = parseInt(el.dataset.v || "0", 10) || 0;
-    el.dataset.v = to;
-    if (reduced || from === to) { el.textContent = to + (suffix || ""); return; }
-    const t0 = performance.now(), dur = 1100;
-    const step = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - (1 - k) ** 3;
-      el.textContent = Math.round(from + (to - from) * e) + (suffix || "");
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
+  const kindOf = r => esc(KIND[r[0]][ar() ? 1 : 0]);
+  const list = rs => `<ol class="res">${rs.map(r => `<li><a href="${esc(r[2])}" target="_blank" rel="noopener"><b dir="auto">${esc(r[1])}</b><span>${[kindOf(r), has(r, "ar") && esc(tr("ar")), has(r, "p") && `<i class="pd">${esc(tr("paid"))}</i>`, has(r, "n") && `<i>${esc(tr("fresh"))}</i>`].filter(Boolean).join(ar() ? "، " : ", ")}</span></a></li>`).join("")}</ol>`;
+  // one clear starting point: free, and in the reader's language when there is one
+  const starter = t => (ar() && t.res.find(r => has(r, "ar") && !has(r, "p"))) || t.res.find(r => !has(r, "p") && !has(r, "ar")) || t.res[0];
 
-  /* ---------- static text ---------- */
-  function renderText() {
+  /* ---------- text ---------- */
+  function text() {
     const root = document.documentElement;
-    root.lang = lang;
-    root.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = tr("title");
-    document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = tr(el.dataset.i18n); });
-    const lb = $("#lang");
-    lb.textContent = tr("langBtn");
-    lb.setAttribute("aria-label", tr("langAria"));
-    $("#q").placeholder = tr("search");
-    $("#dlg-x").setAttribute("aria-label", tr("close"));
-    const kinds = [["", tr("allTypes")], ...Object.entries(KIND).map(([k, v]) => [k, lang === "ar" ? v[1] : v[0]])];
-    $("#kind").innerHTML = kinds.map(([k, v]) => `<option value="${k}"${filt.kind === k ? " selected" : ""}>${esc(v)}</option>`).join("");
-    $("#news").innerHTML = tr("news").map(([h, p], i) =>
-      `<article data-tilt><div class="n">0${i + 1}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join("");
+    root.lang = lang; root.dir = ar() ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(e => { e.textContent = tr(e.dataset.i18n); });
+    $("#lang").textContent = tr("lang"); $("#lang").setAttribute("aria-label", tr("langAria"));
+    $("#q").placeholder = tr("ph_q");
+    const all = [...D.topics, ...D.kit].reduce((s, t) => s + t.res.length, 0);
+    $("#libL").textContent = tr("libL", { r: all, t: D.topics.length });
+    $("#prev").innerHTML = ICON.prev; $("#next").innerHTML = ICON.next;
+    $("#prev").setAttribute("aria-label", tr("prev")); $("#next").setAttribute("aria-label", tr("next"));
+    $("#hours").querySelectorAll("label").forEach(l => l.remove());
+    $("#hours").insertAdjacentHTML("beforeend", [5, 10, 15, 20].map(h => `<label><input type="radio" name="hours" id="h${h}" value="${h}"${h === hours ? " checked" : ""}><span>${h}</span></label>`).join(""));
   }
 
-  function renderHero() {
-    const all = D.topics.flatMap(t => t.res).concat(D.kit.flatMap(k => k.res));
-    const arN = all.filter(r => flags(r).includes("ar")).length;
-    const items = [[all.length, "hRes", "+"], [D.topics.length, "hTopics", ""], [D.tracks.length, "hRoutes", ""], [arN, "hAr", "+"]];
-    const box = $("#hstats");
-    if (!box.children.length) box.innerHTML = items.map(() => `<div><dd>0</dd><dt></dt></div>`).join("");
-    items.forEach(([n, k, suf], i) => {
-      const d = box.children[i];
-      d.querySelector("dt").textContent = tr(k);
-      countUp(d.querySelector("dd"), n, suf);
-    });
+  /* ---------- road ---------- */
+  function routes() {
+    $("#routes").innerHTML = D.tracks.map(t => `<button type="button" data-t="${t.id}" aria-pressed="${t.id === trackId}">${esc(nm(t))}<small>${tr("mo")(Math.round(weeksOf(t) / 4.33))}</small></button>`).join("");
   }
-
-  /* ---------- track picker + figures ---------- */
-  function renderTracks() {
-    $("#tracks").innerHTML = D.tracks.map(t =>
-      `<button type="button" data-track="${t.id}" aria-pressed="${t.id === trackId}">${esc(nm(t))}<span>${t.route.length}</span></button>`
-    ).join("");
-  }
-
-  function renderFigs() {
+  function rail() {
     const r = track().route;
-    const weeks = r.reduce((s, id) => s + T[id].weeks, 0);
-    const d = r.filter(id => done.has(id)).length;
-    const pct = Math.round(d / r.length * 100);
-    const box = $("#figs");
-    if (!box.children.length) {
-      box.innerHTML = `<div><dd>0</dd><dt></dt></div><div><dd>0</dd><dt></dt></div><div><dd>0</dd><dt></dt><span class="bar"><i></i></span></div>`;
-    }
-    const [a, b, c] = box.children;
-    a.querySelector("dt").textContent = tr("fStops");
-    b.querySelector("dt").textContent = tr("fWeeks");
-    c.querySelector("dt").textContent = tr("fDone");
-    countUp(a.querySelector("dd"), r.length);
-    countUp(b.querySelector("dd"), weeks);
-    countUp(c.querySelector("dd"), pct, "%");
-    c.querySelector(".bar i").style.width = pct + "%";
+    $("#rail").innerHTML = r.map((id, i) => `<li class="${i && done.has(r[i - 1]) ? "lit" : ""}"><button type="button" data-i="${i}" class="${done.has(id) ? "ok" : ""}"${i === cur ? ' aria-current="step"' : ""} title="${esc(nm(T[id]))}" aria-label="${esc(tr("stop", { i: i + 1, n: r.length }) + ": " + nm(T[id]))}"><i>${done.has(id) ? "✓" : i + 1}</i></button></li>`).join("");
+    const b = $("#rail [aria-current]"), box = $("#rail");
+    if (b) box.scrollLeft += b.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientWidth / 2 + 22;
+    const d = r.filter(id => done.has(id)).length, left = r.reduce((s, id) => s + (done.has(id) ? 0 : T[id].weeks), 0) * 10 / hours;
+    $("#prog").innerHTML = tr("prog", { d, n: r.length });
+    const when = new Date(); when.setDate(when.getDate() + Math.round(left * 7));
+    $("#finish").innerHTML = left ? tr("finish", { m: new Intl.DateTimeFormat(ar() ? "ar-EG-u-nu-latn" : "en", { month: "long", year: "numeric" }).format(when) }) : `<b>${tr("allDone")}</b>`;
+    const next = T[r[firstOpen()]];
+    $("#start").textContent = d && left ? tr("cont", { t: nm(next) }) : tr("start");
   }
-
-  /* ---------- the constellation map ---------- */
-  const svg = $("#mapsvg");
-  const fig = $("#fig");
-  let lastW = 0, anim = 0, pts = [];
-
-  function wrap(str, max, maxLines) {
-    const lines = [];
-    let cur = "";
-    for (const w of str.split(" ")) {
-      const next = cur ? cur + " " + w : w;
-      if (next.length > max && cur) { lines.push(cur); cur = w; } else cur = next;
-    }
-    if (cur) lines.push(cur);
-    if (lines.length > maxLines) {
-      const kept = lines.slice(0, maxLines);
-      kept[maxLines - 1] = kept[maxLines - 1].replace(/[\s,:&]*$/, "") + "…";
-      return kept;
-    }
-    return lines;
+  function panel(fresh) {
+    const r = track().route, t = T[r[cur]], f = starter(t), rest = t.res.filter(x => x !== f), ok = done.has(t.id);
+    $("#pMeta").textContent = [tr("stop", { i: cur + 1, n: r.length }), tr("ph")[t.phase], tr("wk")(t.weeks)].join(ar() ? "، " : ", ");
+    $("#pName").textContent = nm(t); $("#pDesc").textContent = desc(t); $("#pBuild").textContent = ar() ? t.bar : t.ben;
+    const a = $("#pFirst"); a.href = f[2]; a.innerHTML = `<small>${esc(tr("first"))} (${kindOf(f)})</small><b dir="auto">${esc(f[1])}</b>${ICON.out}`;
+    $("#pMoreT").textContent = tr("more", { n: rest.length }); $("#pMore").innerHTML = list(rest);
+    const b = $("#done"); b.textContent = tr(ok ? "marked" : "mark"); b.classList.toggle("on", ok);
+    $("#prev").disabled = cur === 0; $("#next").disabled = cur === r.length - 1;
+    if (fresh) { const p = $("#panelIn"); p.scrollTop = 0; [...p.children].forEach(c => { c.style.animation = "none"; c.offsetWidth; c.style.animation = ""; }); }
   }
-
-  function layout(W, n) {
-    const rtl = lang === "ar";
-    const out = [];
-    if (W < 640) {
-      const step = 84, top = 56, x = rtl ? W - 56 : 56;
-      for (let i = 0; i < n; i++) out.push({ x, y: top + i * step });
-      return { pts: out, H: top + (n - 1) * step + 64, vertical: true, dx: W - 122 };
-    }
-    const mx = 150, bulge = 132;
-    const k = Math.max(3, Math.min(7, Math.floor((W - 2 * mx) / 170) + 1));
-    const dx = (W - 2 * mx) / (k - 1), rowH = 168, top = 64;
-    let s = 3;
-    const jit = () => ((s = s * 16807 % 2147483647) / 2147483647 - 0.5) * 22;   // gentle constellation wobble
-    for (let i = 0; i < n; i++) {
-      const r = Math.floor(i / k), j = i % k;
-      let fwd = r % 2 === 0;
-      if (rtl) fwd = !fwd;
-      const edge = j === 0 || j === k - 1;
-      out.push({ x: fwd ? mx + j * dx : W - mx - j * dx, y: top + r * rowH + (edge ? 0 : jit()), row: r });
-    }
-    return { pts: out, H: top + (Math.ceil(n / k) - 1) * rowH + 124, vertical: false, dx, bulge };
+  let auto = 0;
+  function go(i, keep) {
+    clearTimeout(auto);
+    const n = track().route.length; i = Math.max(0, Math.min(n - 1, i));
+    const moved = i !== cur; cur = i;
+    rail(); panel(moved);
+    if (window.SPACE && !keep) SPACE.go(cur);
   }
-
-  function pathThrough(P, L, W, upto) {
-    let d = `M${P[0].x.toFixed(1)},${P[0].y.toFixed(1)}`;
-    for (let i = 1; i <= upto; i++) {
-      const a = P[i - 1], b = P[i];
-      if (L.vertical || a.row === b.row) d += ` L${b.x.toFixed(1)},${b.y.toFixed(1)}`;
-      else {
-        const bx = a.x + (a.x > W / 2 ? 1 : -1) * L.bulge;
-        d += ` C${bx.toFixed(1)},${a.y.toFixed(1)} ${bx.toFixed(1)},${b.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)}`;
-      }
-    }
-    return d;
+  function sendRoute() {
+    if (!window.SPACE) return;
+    SPACE.mirror(ar());
+    SPACE.setRoute(track().route.map(id => ({ id, n: D.topics.indexOf(T[id]), phase: T[id].phase, done: done.has(id) })), cur);
+    $("#labels").innerHTML = track().route.map((id, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(nm(T[id]))}</button>`).join("");
+    layout();
   }
-
-  const PC = { 1: "#22d3ee", 2: "#a78bfa", 3: "#ff3d9a" };
-
-  function drawMap(animate) {
-    const W = Math.round(fig.clientWidth);
-    if (!W) return;
-    lastW = W;
-    cancelAnimationFrame(anim);
-    const route = track().route;
-    const n = route.length;
-    const L = layout(W, n);
-    pts = L.pts;
-    const H = L.H;
-    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    svg.setAttribute("height", H);
-    svg.setAttribute("aria-label", `${tr("brand")}: ${nm(track())}`);
-
-    let out = `<defs>
-      <linearGradient id="gWalk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient>
-      ${[1, 2, 3].map(p => `<radialGradient id="gS${p}"><stop offset="0" stop-color="${PC[p]}" stop-opacity=".55"/><stop offset="1" stop-color="${PC[p]}" stop-opacity="0"/></radialGradient>`).join("")}
-      <radialGradient id="gDone"><stop offset="0" stop-color="#ffd166" stop-opacity=".75"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
-      <radialGradient id="gTok"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffd166"/><stop offset="1" stop-color="#ff3d9a" stop-opacity="0"/></radialGradient>
-    </defs>`;
-
-    // star dust
-    let seed = 19;
-    const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    const dn = Math.round(W * H / 5200);
-    for (let i = 0; i < dn; i++) out += `<circle cx="${(rnd() * W).toFixed(1)}" cy="${(rnd() * H).toFixed(1)}" r="${(0.4 + rnd() * 1.1).toFixed(2)}" fill="#fff" opacity="${(0.15 + rnd() * 0.5).toFixed(2)}"/>`;
-
-    // route
-    let cur = route.findIndex(id => !done.has(id));
-    const complete = cur === -1;
-    if (complete) cur = n - 1;
-    const full = pathThrough(pts, L, W, n - 1);
-    out += `<path class="trail-glow" stroke="url(#gWalk)" d="${full}"/><path class="ahead" d="${full}"/>`;
-    if (cur > 0) out += `<path class="walked" id="walked" stroke="url(#gWalk)" d="${pathThrough(pts, L, W, cur)}"/>`;
-
-    // stars
-    route.forEach((id, i) => {
-      const t = T[id], p = pts[i];
-      const isDone = done.has(id), isCur = i === cur && !complete;
-      const name = nm(t);
-      const meta = `${phaseName(t.phase)}${SEP}${t.weeks} ${tr("wk")}`;
-      const X = p.x.toFixed(1), Y = p.y.toFixed(1);
-      let lab;
-      if (L.vertical) {
-        const ax = lang === "ar" ? p.x - 34 : p.x + 34, anc = lang === "ar" ? "end" : "start";
-        const lines = wrap(name, Math.max(14, Math.floor(L.dx / 8.4)), 2);
-        lab = `<text class="lab" x="${ax}" y="${p.y - 3}" text-anchor="${anc}">` +
-          lines.map((l, li) => `<tspan x="${ax}" dy="${li ? 18 : 0}">${esc(l)}</tspan>`).join("") + `</text>` +
-          `<text class="meta" x="${ax}" y="${p.y + 16 + (lines.length - 1) * 18}" text-anchor="${anc}">${esc(meta)}</text>`;
-      } else {
-        const lines = wrap(name, Math.max(11, Math.floor((L.dx - 18) / 8.4)), 3);
-        const y0 = p.y + 42;
-        lab = `<text class="lab" x="${X}" y="${y0.toFixed(1)}" text-anchor="middle">` +
-          lines.map((l, li) => `<tspan x="${X}" dy="${li ? 18 : 0}">${esc(l)}</tspan>`).join("") + `</text>` +
-          `<text class="meta" x="${X}" y="${(y0 + lines.length * 18 + 1).toFixed(1)}" text-anchor="middle">${esc(meta)}</text>`;
-      }
-      const here = isCur ? `<text class="here" x="${X}" y="${(p.y - 34).toFixed(1)}" text-anchor="middle">${esc(tr("here"))}</text>` : "";
-      out += `<g class="st p${t.phase}${isDone ? " done" : ""}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(`${tr("stop")} ${i + 1}: ${name}${isDone ? " (" + tr("legendDone") + ")" : ""}`)}">` +
-        `<circle cx="${X}" cy="${Y}" r="${t.phase === 3 ? 40 : 32}" fill="url(#${isDone ? "gDone" : "gS" + t.phase})"/>` +
-        `<circle class="hit" cx="${X}" cy="${Y}" r="28"/>` +
-        (isCur ? `<circle class="cur" cx="${X}" cy="${Y}" r="17"/>` : "") +
-        `<circle class="core" cx="${X}" cy="${Y}" r="15"/>` +
-        (isDone ? `<path class="tick" d="M${(p.x - 6).toFixed(1)},${Y} l4,4.5 l8,-9.5"/>`
-                : `<text class="num" x="${X}" y="${(p.y + 5).toFixed(1)}" text-anchor="middle">${i + 1}</text>`) +
-        here + lab + `</g>`;
-    });
-    out += `<circle id="token" r="12" fill="url(#gTok)" cx="${pts[cur].x.toFixed(1)}" cy="${pts[cur].y.toFixed(1)}" pointer-events="none"/>`;
-    svg.innerHTML = out;
-
-    const walked = svg.querySelector("#walked");
-    const token = svg.querySelector("#token");
-    if (animate && !reduced && walked && walked.getTotalLength) {
-      const len = walked.getTotalLength();
-      const t0 = performance.now(), dur = Math.min(1800, 600 + len * 0.9);
-      walked.style.strokeDasharray = `${len} ${len}`;
-      walked.style.strokeDashoffset = String(len);
-      const step = now => {
-        const k = Math.min(1, (now - t0) / dur);
-        const l = len * (1 - (1 - k) ** 3);
-        walked.style.strokeDashoffset = String(len - l);
-        const pt = walked.getPointAtLength(l);
-        token.setAttribute("cx", pt.x.toFixed(1));
-        token.setAttribute("cy", pt.y.toFixed(1));
-        if (k < 1) anim = requestAnimationFrame(step);
-        else walked.style.strokeDasharray = "";
-      };
-      anim = requestAnimationFrame(step);
-    }
+  function setTrack(id, i) {
+    clearTimeout(auto);
+    const change = id !== trackId; trackId = id; store.set("track", id);
+    cur = i == null ? firstOpen() : i;
+    routes(); rail(); panel(true); library();
+    const on = $("#routes [aria-pressed=true]"), box = $("#routes");
+    box.scrollTo({ left: box.scrollLeft + on.getBoundingClientRect().left - box.getBoundingClientRect().left - 20 });
+    if (change) sendRoute(); else if (window.SPACE) SPACE.go(cur);
   }
-
-  function starScreenPos(id) {
+  function setDone(id, v) {
+    if (v) done.add(id); else done.delete(id);
+    store.set("done", [...done]);
     const i = track().route.indexOf(id);
-    if (i < 0 || !pts[i]) return null;
-    const r = svg.getBoundingClientRect();
-    const k = r.width / lastW;
-    const x = r.left + pts[i].x * k, y = r.top + pts[i].y * k;
-    return (y > 0 && y < innerHeight) ? { x, y } : null;
+    if (window.SPACE && i >= 0) SPACE.setDone(i, v, v);
+    rail(); panel(false); skills(); roles(); library();
+  }
+  function toast(msg, undo) {
+    const t = $("#toast"); t.textContent = msg;
+    if (undo) { const b = document.createElement("button"); b.type = "button"; b.textContent = tr("undo"); b.onclick = () => { t.classList.remove("show"); undo(); }; t.append(b); }
+    t.classList.add("show"); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove("show"), 6000);
   }
 
-  /* ---------- market ---------- */
-  function renderMarket() {
-    $("#marketCards").innerHTML = D.market.map(m =>
-      `<article class="mk" data-tilt><h3>${esc(lang === "ar" ? m.ar : m.role)}${lang === "ar" ? `<small>${esc(m.role)}</small>` : ""}</h3>` +
-      `<div class="lbl">${esc(tr("must"))}</div><div class="pills">${m.must.map(x => `<span class="pill must">${esc(x)}</span>`).join("")}</div>` +
-      `<div class="lbl">${esc(tr("plus"))}</div><div class="pills">${m.plus.map(x => `<span class="pill plus">${esc(x)}</span>`).join("")}</div>` +
-      `<p>${esc(lang === "ar" ? m.arn : m.en)}</p></article>`
-    ).join("");
+  /* ---------- skills check ---------- */
+  // finishing a topic counts as knowing its skills
+  const knows = s => known.has(s[0]) || (done.has(s[2]) && !known.has("-" + s[0]));
+  function skills() {
+    $("#skills").innerHTML = Object.entries(D.skillGroups).map(([g, n]) => `<h3>${esc(n[ar() ? 1 : 0])}</h3><div class="sk">${D.skills.filter(s => s[1] === g).map(s => {
+      const i = D.skills.indexOf(s);
+      return `<label data-r="${s[3]} ${s[4]}"><input type="checkbox" id="s${i}" data-s="${i}"${knows(s) ? " checked" : ""}><span dir="auto">${esc(s[0])}</span></label>`;
+    }).join("")}</div>`).join("");
+  }
+  function roles() {
+    const rows = D.market.map((m, k) => {
+      const id = ROLE_TRACK[k], must = D.skills.filter(s => s[3].split(" ").includes(id)), plus = D.skills.filter(s => s[4].split(" ").includes(id));
+      return { m, id, must, plus, k: must.filter(knows).length };
+    });
+    const learn = (ss, id) => ss.map(s => `<button type="button" data-learn="${s[2]}" data-role="${id}" dir="auto">${esc(s[0])}</button>`).join("");
+    $("#roles").innerHTML = rows.map(({ m, id, must, plus, k }) => {
+      const need = must.filter(s => !knows(s)), extra = plus.filter(s => !knows(s));
+      const seg = (ss, c) => [...ss].sort((a, b) => knows(b) - knows(a)).map(s => `<i class="${c}${knows(s) ? " y" : ""}" title="${esc(s[0])}"></i>`).join("");
+      return `<li data-role="${id}"><div class="ro"><h3>${esc(ar() ? m.ar : m.role)}</h3><b>${tr("must", { k, n: must.length })}</b></div><div class="segs" aria-hidden="true">${seg(must, "m")}${seg(plus, "p")}</div><p class="miss">${need.length ? esc(tr("miss")) + learn(need, id) : extra.length ? esc(tr("ready")) + learn(extra, id) : esc(tr("full"))}</p><button type="button" class="go" data-open="${id}">${esc(tr("go"))}</button></li>`;
+    }).join("");
   }
 
-  /* ---------- curriculum ---------- */
-  const activeFilter = () => !!(filt.q || filt.ar || filt.free || filt.fresh || filt.kind);
-
-  function matcher(t) {
-    const words = filt.q.toLowerCase().split(/\s+/).filter(Boolean);
-    return r => {
-      const f = flags(r);
-      if (filt.ar && !f.includes("ar")) return false;
-      if (filt.free && f.includes("p")) return false;
-      if (filt.fresh && !f.includes("n")) return false;
-      if (filt.kind && r[0] !== filt.kind) return false;
-      if (!words.length) return true;
-      const hay = [r[1], t.en, t.ar, t.den, KIND[r[0]].join(" "), f.includes("ar") ? "arabic عربي" : "", f.includes("n") ? "new 2026 جديد" : ""].join(" ").toLowerCase();
-      return words.every(w => hay.includes(w));
-    };
+  /* ---------- library ---------- */
+  function library() {
+    const sets = [...D.phases.map(p => [tr("ph")[p.id], D.topics.filter(t => t.phase === p.id)]), [tr("kit"), D.kit]];
+    const item = t => `<button type="button" data-l="${t.id}" class="${done.has(t.id) ? "ok" : ""}"${t.id === libId ? ' aria-current="true"' : ""}>${esc(nm(t))}</button>`;
+    $("#index").innerHTML = sets.map(([h, ts]) => `<h3>${esc(h)}</h3>${ts.map(item).join("")}`).join("");
+    $("#topicSel").innerHTML = sets.map(([h, ts]) => `<optgroup label="${esc(h)}">${ts.map(t => `<option value="${t.id}"${t.id === libId ? " selected" : ""}>${esc(nm(t))}</option>`).join("")}</optgroup>`).join("");
+    shelf();
+  }
+  function shelf() {
+    const words = filt.q.toLowerCase().split(/\s+/).filter(Boolean), active = words.length || filt.ar || filt.free || filt.fresh, wide = words.length > 0;
+    const ok = t => r => !(filt.ar && !has(r, "ar")) && !(filt.free && has(r, "p")) && !(filt.fresh && !has(r, "n")) && words.every(w => `${r[1]} ${t.en} ${t.ar} ${KIND[r[0]].join(" ")}`.toLowerCase().includes(w));
+    const all = [...D.topics, ...D.kit], src = active && (wide || !all.find(t => t.id === libId).res.some(ok(all.find(t => t.id === libId)))) ? all : all.filter(t => t.id === libId);
+    const hits = src.map(t => [t, t.res.filter(ok(t))]).filter(x => x[1].length);
+    $("#library").classList.toggle("many", hits.length > 1);
+    $("#shelf").innerHTML = hits.map(([t, rs]) => `<section class="shelf"><header><h3>${esc(nm(t))}</h3>${T[t.id] ? `<button type="button" class="btn${done.has(t.id) ? " main on" : ""}" data-d="${t.id}">${esc(tr(done.has(t.id) ? "marked" : "mark"))}</button>` : ""}</header>${hits.length > 1 ? "" : `<p>${esc(desc(t))}</p>`}${list(rs)}</section>`).join("") || `<p class="none">${esc(tr("none"))}</p>`;
   }
 
-  function resList(rs) {
-    return `<ul class="res">` + rs.map(r => {
-      const f = flags(r);
-      return `<li><a href="${esc(r[2])}" target="_blank" rel="noopener" dir="auto">${esc(r[1])}</a><span class="tags">` +
-        `<span class="k">${esc(KIND[r[0]][lang === "ar" ? 1 : 0])}</span>` +
-        (f.includes("ar") ? `<span class="tag t-ar">عربي</span>` : "") +
-        (f.includes("p") ? `<span class="tag t-p">${esc(tr("tagPaid"))}</span>` : "") +
-        (f.includes("n") ? `<span class="tag t-n">${esc(tr("tagNew"))}</span>` : "") +
-        `</span></li>`;
-    }).join("") + `</ul>`;
-  }
-
-  function renderLearn() {
-    const mine = new Set(track().route);
-    const act = activeFilter();
-    let shown = 0, total = 0, html = "";
-    for (const ph of D.phases) {
-      const items = D.topics.filter(t => t.phase === ph.id && (!filt.mine || mine.has(t.id)));
-      let block = "", wk = 0;
-      for (const t of items) {
-        total += t.res.length;
-        const vis = t.res.filter(matcher(t));
-        shown += vis.length;
-        if (act && !vis.length) continue;
-        wk += t.weeks;
-        const isDone = done.has(t.id);
-        const open = act || openSet.has(t.id);
-        block += `<details class="topic${isDone ? " done" : ""}${mine.has(t.id) ? " mine" : ""}" data-topic="${t.id}"${open ? " open" : ""}>` +
-          `<summary><span class="ck" aria-hidden="true"></span><span class="tn">${esc(nm(t))}</span>` +
-          `<span class="tm">${vis.length} ${esc(tr("res"))}${SEP}${t.weeks} ${esc(tr("wk"))}</span></summary>` +
-          `<div class="tb"><p>${esc(desc(t))}</p><p class="build"><b>${esc(tr("build"))}:</b> ${esc(bld(t))}</p>` +
-          resList(vis) +
-          `<button type="button" class="btn${isDone ? " on" : ""}" data-done="${t.id}" aria-pressed="${isDone}">${esc(isDone ? tr("isDone") : tr("markDone"))}</button></div></details>`;
-      }
-      if (block) html += `<section class="phase ph${ph.id}"><h3>${esc(phaseName(ph.id))}<small>≈${wk} ${esc(tr("weeks"))}</small></h3><div class="topics">${block}</div></section>`;
+  /* ---------- quiz ---------- */
+  let ans = [];
+  function quiz() {
+    const q = S[lang].quiz, box = $("#qz"), i = ans.length;
+    const head = `<button type="button" class="x" data-x aria-label="${esc(tr("close"))}">×</button><div class="bar"><i style="width:${i / q.length * 100}%"></i></div>`;
+    if (i < q.length) box.innerHTML = `${head}<h2 id="qzT">${esc(q[i][0])}</h2>${q[i][1].map((o, k) => `<button type="button" class="opt" data-o="${k}">${esc(o)}</button>`).join("")}`;
+    else {
+      const sc = {}; ans.forEach((a, k) => { for (const t in PTS[k][a]) sc[t] = (sc[t] || 0) + PTS[k][a][t]; });
+      const [a, b] = Object.keys(sc).sort((x, y) => sc[y] - sc[x]).map(track), m = D.market[ROLE_TRACK.indexOf(a.id)] || D.market[4];
+      box.innerHTML = `${head}<h2 id="qzT">${esc(tr("fit", { t: nm(a) }))}</h2><p>${esc(ar() ? m.arn : m.en)}</p><p>${esc(tr("second", { t: nm(b) }))}</p><div class="ctas"><button type="button" class="btn main" data-take="${a.id}">${esc(tr("take"))}</button><button type="button" class="btn" data-again>${esc(tr("again"))}</button></div>`;
     }
-    $("#phases").innerHTML = html || `<p class="empty">${esc(tr("none"))}</p>`;
-    $("#count").textContent = tr("showing").replace("{n}", shown).replace("{m}", total);
-  }
-
-  function renderKit() {
-    $("#cards").innerHTML = D.kit.map(c =>
-      `<article class="card"><h3>${esc(nm(c))}</h3><p>${esc(lang === "ar" ? c.dar : c.den)}</p>${resList(c.res)}</article>`
-    ).join("");
-  }
-
-  /* ---------- station dialog ---------- */
-  const dlg = $("#dlg");
-  let dlgId = null;
-
-  function openStation(id) {
-    const t = T[id];
-    if (!t) return;
-    dlgId = id;
-    const route = track().route;
-    const i = route.indexOf(id);
-    const ph = $("#dlg-ph");
-    ph.textContent = [i >= 0 ? `${tr("stop")} ${i + 1} ${tr("of")} ${route.length}` : "", phaseName(t.phase), `${t.weeks} ${tr("wk")}`].filter(Boolean).join(SEP);
-    ph.className = `pchip ph${t.phase}`;
-    $("#dlg-t").textContent = nm(t);
-    $("#dlg-d").textContent = desc(t);
-    $("#dlg-b").innerHTML = `<b>${esc(tr("build"))}:</b> ${esc(bld(t))}`;
-    $("#dlg-r").innerHTML = resList(t.res);
-    const isDone = done.has(id);
-    const db = $("#dlg-done");
-    db.textContent = isDone ? tr("isDone") : tr("markDone");
-    db.classList.toggle("on", isDone);
-    db.setAttribute("aria-pressed", String(isDone));
-    const back = lang === "ar" ? "→" : "←", fwd = lang === "ar" ? "←" : "→";
-    const pv = $("#dlg-prev"), nx = $("#dlg-next");
-    pv.textContent = `${back} ${tr("prev")}`;
-    nx.textContent = `${tr("next")} ${fwd}`;
-    pv.disabled = i <= 0;
-    nx.disabled = i < 0 || i >= route.length - 1;
-    if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", ""); }
-    $(".dlg-in").scrollTop = 0;
-  }
-
-  function toggleDone(id, srcEl) {
-    const wasDone = done.has(id);
-    if (wasDone) done.delete(id); else done.add(id);
-    saveDone();
-    renderFigs();
-    drawMap(false);
-    renderLearn();
-    if (dlg.open && dlgId) openStation(dlgId);
-    if (!wasDone) {
-      let pos = dlg.open ? null : starScreenPos(id);
-      if (!pos && srcEl && srcEl.isConnected) { const r = srcEl.getBoundingClientRect(); pos = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-      if (pos) COS.burst(pos.x, pos.y, [255, 209, 102]);
-    }
+    const f = box.querySelector(".opt,.btn"); if (f) f.focus();
   }
 
   /* ---------- events ---------- */
-  $("#lang").addEventListener("click", () => {
-    lang = lang === "ar" ? "en" : "ar";
-    store.set("lang", lang);
-    renderAll(false);
-  });
-
-  $("#tracks").addEventListener("click", e => {
-    const b = e.target.closest("[data-track]");
-    if (!b || b.dataset.track === trackId) return;
-    const r = b.getBoundingClientRect();
-    trackId = b.dataset.track;
-    store.set("track", trackId);
-    renderTracks();
-    renderFigs();
-    drawMap(true);
-    renderLearn();
-    COS.burst(r.left + r.width / 2, r.top + r.height / 2);
-  });
-
-  svg.addEventListener("click", e => {
-    const g = e.target.closest(".st");
-    if (g) openStation(g.dataset.id);
-  });
-  svg.addEventListener("keydown", e => {
-    const g = e.target.closest(".st");
-    if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openStation(g.dataset.id); }
-  });
-
-  $("#dlg-x").addEventListener("click", () => dlg.close());
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
-  dlg.addEventListener("close", () => {
-    const g = dlgId && svg.querySelector(`.st[data-id="${dlgId}"]`);
-    if (g) g.focus({ preventScroll: true });
-  });
-  $("#dlg-done").addEventListener("click", e => dlgId && toggleDone(dlgId, e.currentTarget));
-  const stepTo = d => {
-    const r = track().route, i = r.indexOf(dlgId) + d;
-    if (i >= 0 && i < r.length) openStation(r[i]);
+  const near = s => { const e = $(s); e.scrollIntoView(); };
+  $("#lang").onclick = () => { lang = ar() ? "en" : "ar"; store.set("lang", lang); render(); };
+  $("#routes").onclick = e => { const b = e.target.closest("[data-t]"); if (b) setTrack(b.dataset.t); };
+  $("#rail").onclick = e => { const b = e.target.closest("[data-i]"); if (b) { go(+b.dataset.i); $("#rail [aria-current]").focus({ preventScroll: true }); } };
+  $("#labels").onclick = e => { const b = e.target.closest("[data-i]"); if (b) go(+b.dataset.i); };
+  $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
+  $("#start").addEventListener("click", () => go(firstOpen()));
+  $("#done").onclick = () => {
+    const r = track().route, id = r[cur], v = !done.has(id), at = cur;
+    clearTimeout(auto); setDone(id, v);
+    if (!v) return;
+    const all = r.every(x => done.has(x));
+    toast(all ? tr("tRoute") : tr("toast", { t: nm(T[id]) }), () => { clearTimeout(auto); setDone(id, false); if (track().route[at] === id) go(at); });
+    // let the supernova play, then travel to the next unfinished stop
+    if (!all) auto = setTimeout(() => { let k = r.findIndex((x, i) => i > at && !done.has(x)); if (k < 0) k = firstOpen(); go(k); }, 2300);
   };
-  $("#dlg-prev").addEventListener("click", () => stepTo(-1));
-  $("#dlg-next").addEventListener("click", () => stepTo(1));
-  dlg.addEventListener("keydown", e => {
-    if (e.target.closest("a,input")) return;
-    const ahead = lang === "ar" ? "ArrowLeft" : "ArrowRight";
-    const behind = lang === "ar" ? "ArrowRight" : "ArrowLeft";
-    if (e.key === ahead) stepTo(1);
-    if (e.key === behind) stepTo(-1);
-  });
-
-  let resetArmed = 0;
-  $("#reset").addEventListener("click", e => {
+  $("#hours").onchange = e => { hours = +e.target.value; store.set("hours", hours); rail(); };
+  let armed = 0;
+  $("#reset").onclick = e => {
     const b = e.currentTarget;
-    if (!resetArmed) {
-      b.textContent = tr("resetSure");
-      b.classList.add("warn");
-      resetArmed = setTimeout(() => { resetArmed = 0; b.textContent = tr("reset"); b.classList.remove("warn"); }, 3500);
-      return;
-    }
-    clearTimeout(resetArmed);
-    resetArmed = 0;
-    b.textContent = tr("reset");
-    b.classList.remove("warn");
-    done.clear();
-    saveDone();
-    renderFigs();
-    drawMap(true);
-    renderLearn();
+    if (!armed) { b.textContent = tr("sure"); armed = setTimeout(() => { armed = 0; b.textContent = tr("reset"); }, 3500); return; }
+    clearTimeout(armed); armed = 0; b.textContent = tr("reset"); done.clear(); store.set("done", []); cur = 0; rail(); panel(true); skills(); roles(); library(); sendRoute();
+  };
+  $("#journey").addEventListener("keydown", e => {
+    if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.target.closest("input,select")) return;
+    e.preventDefault(); go(cur + ((e.key === "ArrowRight") !== ar() ? 1 : -1));
+    const f = $("#rail [aria-current]"); if (document.activeElement.closest("#rail") || document.activeElement === document.body) f.focus({ preventScroll: true });
   });
+  $("#skills").onchange = e => {
+    const s = D.skills[+e.target.dataset.s], v = e.target.checked;
+    known.delete(s[0]); known.delete("-" + s[0]);
+    if (v) known.add(s[0]); else if (done.has(s[2])) known.add("-" + s[0]);
+    store.set("skills", [...known]); roles();
+  };
+  const hint = id => document.querySelectorAll(".sk").forEach(g => { g.classList.toggle("dim", !!id); g.querySelectorAll("label").forEach(l => l.classList.toggle("for", !!id && l.dataset.r.split(" ").includes(id))); });
+  $("#roles").addEventListener("pointerover", e => { const l = e.target.closest("li"); if (l && e.pointerType === "mouse") hint(l.dataset.role); });
+  $("#roles").addEventListener("pointerleave", () => hint(null));
+  $("#roles").onclick = e => {
+    const a = e.target.closest("[data-learn]"), b = e.target.closest("[data-open]");
+    if (b) { setTrack(b.dataset.open); near("#journey"); }
+    if (a) { const i = track(a.dataset.role).route.indexOf(a.dataset.learn); if (i >= 0) { setTrack(a.dataset.role, i); near("#journey"); } else { libId = a.dataset.learn; library(); near("#library"); } }
+  };
+  const openLib = id => { libId = id; filt.q = $("#q").value = ""; library(); };
+  $("#index").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { openLib(b.dataset.l); $("#index [aria-current]").focus({ preventScroll: true }); if ($("#shelf").getBoundingClientRect().top < 0) near("#library .split"); } };
+  $("#topicSel").onchange = e => openLib(e.target.value);
+  $("#shelf").onclick = e => { const b = e.target.closest("[data-d]"); if (b) { const id = b.dataset.d; setDone(id, !done.has(id)); $(`#shelf [data-d="${id}"]`).focus({ preventScroll: true }); } };
+  let qk = 0;
+  $("#q").oninput = e => { clearTimeout(qk); qk = setTimeout(() => { filt.q = e.target.value.trim(); shelf(); }, 120); };
+  [["ar", "ar"], ["free", "free"], ["new", "fresh"]].forEach(([id, k]) => { $("#f-" + id).onchange = e => { filt[k] = e.target.checked; shelf(); }; });
+  addEventListener("keydown", e => { if (e.key === "/" && !e.target.closest("input,select,dialog")) { e.preventDefault(); near("#library"); $("#q").focus({ preventScroll: true }); } });
+  const dlg = $("#quiz");
+  $("#quizOpen").onclick = () => { ans = []; dlg.showModal(); quiz(); };
+  dlg.onclick = e => {
+    const o = e.target.closest("[data-o]"), t = e.target.closest("[data-take]");
+    if (e.target === dlg || e.target.closest("[data-x]")) dlg.close();
+    else if (o) { ans.push(+o.dataset.o); quiz(); }
+    else if (e.target.closest("[data-again]")) { ans = []; quiz(); }
+    else if (t) { dlg.close(); setTrack(t.dataset.take); near("#journey"); }
+  };
 
-  $("#phases").addEventListener("click", e => {
-    const b = e.target.closest("[data-done]");
-    if (b) {
-      const r = b.getBoundingClientRect();
-      const was = done.has(b.dataset.done);
-      toggleDone(b.dataset.done, null);
-      if (!was) COS.burst(r.left + r.width / 2, r.top + r.height / 2, [255, 209, 102]);
-    }
-  });
-  $("#phases").addEventListener("toggle", e => {
-    const d = e.target;
-    if (!d.dataset || !d.dataset.topic || activeFilter()) return;
-    if (d.open) openSet.add(d.dataset.topic); else openSet.delete(d.dataset.topic);
-  }, true);
-
-  let qTimer = 0;
-  $("#q").addEventListener("input", e => {
-    clearTimeout(qTimer);
-    qTimer = setTimeout(() => { filt.q = e.target.value.trim(); renderLearn(); }, 120);
-  });
-  $("#kind").addEventListener("change", e => { filt.kind = e.target.value; renderLearn(); });
-  [["#f-ar", "ar"], ["#f-free", "free"], ["#f-new", "fresh"], ["#f-mine", "mine"]].forEach(([sel, key]) => {
-    $(sel).addEventListener("change", e => { filt[key] = e.target.checked; renderLearn(); });
-  });
-
-  const ro = new ResizeObserver(() => {
-    if (Math.round(fig.clientWidth) !== lastW) drawMap(false);
-  });
-  ro.observe(fig);
-
-  // draw the route in when the map first scrolls into view
-  let mapSeen = false;
-  const mapIO = "IntersectionObserver" in window ? new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting) && !mapSeen) { mapSeen = true; drawMap(true); mapIO.disconnect(); }
-  }, { threshold: 0.2 }) : null;
-  if (mapIO) mapIO.observe(fig);
-
-  function renderAll(animate) {
-    renderText();
-    renderHero();
-    renderTracks();
-    renderFigs();
-    drawMap(animate);
-    renderMarket();
-    renderLearn();
-    renderKit();
-    if (dlg.open && dlgId) openStation(dlgId);
+  /* ---------- the scene follows the page ---------- */
+  const journey = $("#journey"), about = $("#about"), stage = $("#stage"), topBar = $("#top");
+  let spots = [];
+  function layout() {
+    if (!window.SPACE) return;
+    const vw = innerWidth, vh = innerHeight, r = stage.getBoundingClientRect(), small = vw <= 1000, x = v => ar() ? 1 - v : v;
+    SPACE.view({
+      free: { x: (r.left + r.width / 2) / vw, y: (stage.offsetTop + r.height / 2) / vh },
+      heroC: small ? [vw > 700 ? x(.62) : .5, .3] : [x(.67), .43], endC: small ? [.5, .3] : [x(.82), .5]
+    });
+    scroll();
   }
+  function scroll() {
+    const vh = innerHeight, j = journey.getBoundingClientRect(), a = about.getBoundingClientRect();
+    topBar.classList.toggle("solid", j.top < -vh * .4 && a.top > vh * .4);
+    const at = j.top < vh / 2 && j.bottom > vh / 2 ? "#journey" : ["#check", "#library"].find(s => { const b = $(s).getBoundingClientRect(); return b.top < vh / 2 && b.bottom > vh / 2; });
+    document.querySelectorAll(".top nav a").forEach(l => l.classList.toggle("at", l.getAttribute("href") === at));
+    if (window.SPACE) SPACE.view({ hero: Math.max(0, Math.min(1, 1 - j.top / vh)), end: j.bottom <= 0, on: j.bottom > 0 || a.top < vh });
+  }
+  addEventListener("scroll", scroll, { passive: true });
+  addEventListener("resize", layout);
+  function labels(ps, k) {
+    spots = ps;
+    const bs = $("#labels").children, r = stage.getBoundingClientRect(), used = [];
+    ps.forEach((p, i) => {
+      const b = bs[i]; if (!b) return;
+      const y = p.y + p.r + 8, w = b.offsetWidth / 2, x = p.x - w;
+      let show = k > .9 && p.ok && i > cur && i <= cur + 4 && p.d < 24 && x > r.left - 6 && x + 2 * w < r.right + 20 && y > r.top && y < r.bottom - 26;
+      if (show && ps[cur] && Math.hypot(ps[cur].x - p.x, ps[cur].y - y - 12) < ps[cur].r) show = false;
+      if (show && used.some(u => Math.abs(u[0] - p.x) < w + u[2] + 6 && Math.abs(u[1] - y) < 34)) show = false;
+      if (show) used.push([p.x, y, w]);
+      b.style.visibility = show ? "visible" : "hidden"; b.style.opacity = show ? 1 : 0;
+      if (show) b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    });
+  }
+  const hitPlanet = (x, y) => { let best = -1; spots.forEach((p, i) => { if (p.ok && Math.hypot(p.x - x, p.y - y) < Math.max(p.r, 24) && (best < 0 || p.d < spots[best].d)) best = i; }); return best; };
+  let down = null;
+  stage.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });
+  stage.addEventListener("pointermove", e => { if (e.pointerType === "mouse") { const i = hitPlanet(e.clientX, e.clientY); stage.classList.toggle("hot", i >= 0 && i !== cur); } });
+  stage.addEventListener("pointerup", e => {
+    if (!down) return;
+    const dx = e.clientX - down[0], dy = e.clientY - down[1]; down = null;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) return go(cur + ((dx < 0) !== ar() ? 1 : -1));
+    if (Math.hypot(dx, dy) > 8) return;
+    const i = hitPlanet(e.clientX, e.clientY);
+    if (i >= 0 && i !== cur) go(i); else if (window.SPACE) SPACE.burst(e.clientX, e.clientY);
+  });
+  [$("#hero"), about].forEach(s => s.addEventListener("click", e => { if (window.SPACE && !e.target.closest("a,button,img")) SPACE.burst(e.clientX, e.clientY); }));
+  $("#photo").addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(), s = e.currentTarget.style; s.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 26 + "deg"); s.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 26 + "deg"); });
+  $("#photo").addEventListener("pointerleave", e => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); });
 
-  renderAll(false);
+  function render() { text(); routes(); rail(); panel(false); skills(); roles(); library(); sendRoute(); scroll(); }
+  cur = firstOpen();
+  render();
+  const boot = () => { SPACE.labels(labels); sendRoute(); };
+  if (window.SPACE) boot(); else addEventListener("space-ready", boot);
 }

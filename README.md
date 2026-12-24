@@ -17,8 +17,12 @@
 <a href="https://moataz-elmesmary.github.io/Data-Science-Roadmap/"><img src="https://img.shields.io/badge/%F0%9F%97%BA%EF%B8%8F%20Open%20the%20interactive%20roadmap-English%20%7C%20%D8%B9%D8%B1%D8%A8%D9%8A-d6127e?style=for-the-badge" alt="Open the interactive roadmap"></a>
 </p>
 
+<p align="center">
+<a href="https://moataz-elmesmary.github.io/Data-Science-Roadmap/"><img src="docs/assets/preview.jpg" width="100%" alt="The interactive roadmap: a black hole with the title Data Science Roadmap 2026"></a>
+</p>
+
 > [!TIP]
-> **New in 2026: an [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), follow it on a map, tick off topics as you finish them, and search or filter all 270+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
+> **New in 2026: an [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, check your skills against Egyptian job posts, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
 
 <p align="center">
 <a href="#-choose-your-route">Routes</a> •

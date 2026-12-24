@@ -15,7 +15,9 @@ A good resource is:
 | What | File |
 | --- | --- |
 | The roadmap you read on GitHub | `README.md` |
-| The interactive site (map, routes, search) | `docs/index.html`, `docs/styles.css`, `docs/app.js` |
+| The interactive site (routes, skills check, search) | `docs/index.html`, `docs/styles.css`, `docs/app.js` |
+| The 3D scene (black hole, planets, supernovae) | `docs/space.js`, using three.js from `docs/vendor/` |
+| Skills in the skills check | `docs/data.js` (`skills`) |
 | Every topic, route and resource shown on the site | `docs/data.js` |
 
 ### Add a resource to the site
