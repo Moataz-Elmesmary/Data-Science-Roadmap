@@ -1,5 +1,4 @@
-<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/docs/index.html"><img src="docs/assets/banner.webp" align="top" width="730" alt="Open the interactive Data Science Roadmap 2027"></a><br>
-<img align="center" width="730" height="720" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/95f2d5a6-990b-46cf-90c1-098059a9c706">
+<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/docs/index.html"><img src="docs/assets/banner.webp" width="100%" alt="Open the interactive Data Science Roadmap 2027 by Moataz Elmesmary"></a><br>
 <h2>&emsp;&emsp;&emsp;&emsp; DATA SCIENCE ROADMAP :pirate_flag: 2027 </h2>
  
 ### Data Science Roadmap for anyone interested in how to break into the field!
@@ -34,6 +33,8 @@
 
 [Atom](https://atom.io/packages/ide-python): A more advanced Python interface, highly recommended by experts. <br />
 [Google Colab](https://colab.research.google.com/notebooks/intro.ipynb): It’s like a Jupyter Notebook but in the cloud. You don’t need to install anything locally. All the important libraries are already installed. For example NumPy, Pandas, Matplotlib, and Sci-kit Learn <br />
+[VS Code](https://code.visualstudio.com/docs/datascience/overview): A free editor that runs Python files and Jupyter notebooks in the same place, with Git and AI assistants built in. <br />
+[uv](https://docs.astral.sh/uv/): One fast tool that installs Python, creates your environments and manages your packages. <br />
 [PyCharm](https://www.jetbrains.com/): PyCharm is another excellent IDE that enables you to integrate with libraries such as NumPy and Matplotlib, allowing you to work with array viewers and interactive plots. <br />
 [Thonny](https://thonny.org/): Thonny is an IDE for teaching and learning programming. Thonny is equipped with a debugger, and supports code completion, and highlights syntax errors.</details>
 Most learning platforms have integrated code exercises where you don’t need to install anything locally. But to learn it right, you should have an IDE installed on your local machine. Suggestions will be a marketplace with many options and few improvements from one platform to another.
@@ -74,10 +75,12 @@ more interesting bits.</i><br>
 &emsp;&emsp;&emsp;📹 Arabic Courses [1](https://www.youtube.com/watch?v=_Lg1QtwZHvk&list=PLO3fADoO5fwNTr4Zjmz-cacmMh1S0o4Ml&index=1) - [2](https://www.youtube.com/watch?v=d5jh5mmwcKI&list=PLY99ZSsxRyJiu6kb4WRRpeEFqK1pAr-EO)<br>
 &emsp;&emsp;&emsp;📹 [Intro to Inferential Statistics](https://www.udacity.com/course/intro-to-inferential-statistics--ud201)++<br>
 &emsp;&emsp;&emsp;📕 [Practical Statistics for Data Scientists](https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/Books/Practical%20Statistics%20for%20Data%20Scientists.pdf)<br>
+&emsp;&emsp;&emsp;📕 [Seeing Theory - Visual Statistics](https://seeing-theory.brown.edu/)<br>
 
 **2. Probability**<br>
 &emsp;&emsp;&emsp;📹 [Khan Academy](https://www.khanacademy.org/math/statistics-probability/probability-library)<br>
 &emsp;&emsp;&emsp;📹 [Probability Bootcamp by Dr.Steve - Oct 2024- YouTube](https://www.youtube.com/playlist?list=PLMrJAkhIeNNR3sNYvfgiKgcStwuPSts9V)<br>
+&emsp;&emsp;&emsp;📹 [Statistics 110: Probability - Harvard](https://projects.iq.harvard.edu/stat110)<br>
 &emsp;&emsp;&emsp;📹 [Arabic Course](https://www.youtube.com/playlist?list=PL158D091D26F47358)<br>
 &emsp;&emsp;&emsp;📹 [Probability and Statistics for AI and DS - Arabic (Dr.Hatem Elattar)](https://www.youtube.com/playlist?list=PLJM7jJIw2GC2Ihr__bRSeMxzsiFMZEsx7)<br>
 &emsp;&emsp;&emsp;📕 [Introduction to Probability](https://drive.google.com/file/d/15Y0oFNHQRls1qvQNvO3DFLJVhIZvUjTD/view?usp=sharing)<br>
@@ -95,6 +98,7 @@ more interesting bits.</i><br>
         &emsp;&emsp;&emsp;📹 [OOP](https://learn.datacamp.com/courses/object-oriented-programming-in-python)<br>
         &emsp;&emsp;&emsp;📹 Arabic - [Hassouna](https://www.youtube.com/watch?v=MxYLqE3Ils8&list=PLHIfW1KZRIfnM9y0sQRwjVz2-IwvnEJep) | [Elzero](https://www.youtube.com/watch?v=mvZHDpCHphk&list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs)<br>
         &emsp;&emsp;&emsp;📹 [Python Full Course - FreeCodeCamp on YouTube](https://www.youtube.com/watch?v=rfscVS0vtbw)<br>
+        &emsp;&emsp;&emsp;📹 [CS50 Introduction to Programming with Python - Harvard](https://cs50.harvard.edu/python/)<br>
         &emsp;&emsp;&emsp;📕 [Intro to Python for CS and Data Science](https://drive.google.com/file/d/1rXkYFjw1iKbXCra_B4Ykm0AMRgo6v93w/view?fbclid=IwAR2lg9omGaAsG3g1ZhHQHja8_uxkZ7QddnOUSxfoceRXShU1V_bl4V63xCQ)<br>
         &emsp;&emsp;&emsp;[more in OOP](https://www.futurelearn.com/courses/object-oriented-principles)<br>
 **4. Pandas**<br>
@@ -104,6 +108,8 @@ more interesting bits.</i><br>
         &emsp;&emsp;&emsp;📹 [Data School-YouTube](https://www.youtube.com/watch?v=yzIMircGU5I&list=PL5-da3qGB5ICCsgW1MxlZ0Hq8LL5U3u9y&index=1)<br>
         &emsp;&emsp;&emsp;📹 [Arabic Course](https://www.youtube.com/watch?v=3ISW655DemU&list=PLvLvlVqNQGHCb2_ygmr1DQOMOv0yXp84F)<br>
         &emsp;&emsp;&emsp;📹 PandasAI🐼[1](https://www.youtube.com/watch?v=BtmMNZLxbuI) - [2](https://www.youtube.com/watch?v=5w6eZaoDVVk) *Enhances the capabilities of Pandas by integrating Generative AI functionalities into it.* <br>
+        &emsp;&emsp;&emsp;📕 [Python for Data Analysis, 3rd Edition](https://wesmckinney.com/book/) *Free online, by the creator of Pandas.*<br>
+        &emsp;&emsp;&emsp;📕 [Polars](https://docs.pola.rs/) & [DuckDB](https://duckdb.org/docs/) *Faster options when your data gets too big for Pandas.*<br>
 **5. Numpy**<br>
         &emsp;&emsp;&emsp;📕 [Kaggle](https://www.kaggle.com/legendadnan/numpy-tutorial-for-beginners-data-science) &emsp;<img src="https://raw.githubusercontent.com/mrankitgupta/mrankitgupta/2a582d085b324cff4917325112229027309ecae3/Numpy-logo.svg" alt="numpy" width="25" height="20"/><br>
         &emsp;&emsp;&emsp;📹 [NumPy Tutorial by Keith Galli - YouTube](https://www.youtube.com/watch?v=5-5CrLmf2vk&list=PLIA_seGogbkGDYq-dnVCsELEIq_7HK7Ca)<br>
@@ -130,6 +136,8 @@ more interesting bits.</i><br>
         &emsp;&emsp;&emsp;📹 [Course2: Intermediate Data Visualization with Seaborn
 ](https://learn.datacamp.com/courses/intermediate-data-visualization-with-seaborn)<br>
         &emsp;&emsp;&emsp;📹 [Course3: Understanding and Visualizing with Python](https://www.coursera.org/learn/understanding-visualization-data)<br>
+        &emsp;&emsp;&emsp;📕 [Plotly - Interactive Charts](https://plotly.com/python/)<br>
+        &emsp;&emsp;&emsp;📕 [From Data to Viz](https://www.data-to-viz.com/) *Which chart fits your data?*<br>
 
 **9. EDA**
 Note: it's already mentioned in the above probability course <br>
@@ -146,6 +154,8 @@ Note: it's already mentioned in the above probability course <br>
         &emsp;&emsp;&emsp;📹 [Arabic - YouTube (Zanoon)](https://www.youtube.com/watch?v=P_Nr0FMyn9w&list=PL69umUTzySPGWMxnmhX9SV5PIEbdnHv63&index=1)<br>
         &emsp;&emsp;&emsp;📹 [Arabic - YouTube](https://www.youtube.com/watch?v=ykvAWKML9Gk&list=PLof3yw6ZFPFhV75Ptf-5Q88bgUtLOBvOw)<br>
         &emsp;&emsp;&emsp;📹 [Guy in a Cube - YouTube](https://www.youtube.com/@GuyInACube/featured)<br>
+        &emsp;&emsp;&emsp;📕 [DAX Guide](https://dax.guide/) & [SQLBI](https://www.sqlbi.com/) *DAX and Data Modeling*<br>
+        &emsp;&emsp;&emsp;📕 [Power Query M](https://learn.microsoft.com/en-us/powerquery-m/)<br>
  &emsp;*Tableau* <img src="https://raw.githubusercontent.com/mrankitgupta/mrankitgupta/a768d6bf0a001f03327578ae12f8867e4056cbaf/tableau-software.svg" alt="tableau" width="20" height="20"/><br>
         &emsp;&emsp;&emsp;📹 [Data With Baraa - YouTube](https://www.youtube.com/watch?v=_TT1D3tH1_c&list=PLNcg_FV9n7qZJqrKcUUCWCWPYCrlcVm9v)<br>
         &emsp;&emsp;&emsp;📕 [Tutorial](https://www.datacamp.com/community/tutorials/data-visualisation-tableau)<br>
@@ -165,7 +175,7 @@ Note: it's already mentioned in the above probability course <br>
          &emsp;&emsp;&emsp;📹 [365 Data Science - SQL](https://mega.nz/folder/wswGEIhb#tsqUggTZyfy5HyRWUkV9sg/folder/R1AxXCxB)<br>
          &emsp;&emsp;&emsp;📹 [CMU Intro to DB - Fall 2022](https://www.youtube.com/playlist?list=PLSE8ODhjZXjaKScG3l0nuOiDTTqpfnWFf) - *<[Schedule📅](https://15445.courses.cs.cmu.edu/fall2022/schedule.html)>* - [Book📕](https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/Books/Abraham%20Silberschatz%2C%20Henry%20Korth%20and%20S.%20Sudarshan%20-%20Database%20System%20Concepts.%207-McGraw-Hill%20Education%20(2020).pdf)<br>
          &emsp;&emsp;&emsp;📕 [SQL for Data Analysis](https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/Books/SQL%20for%20Data%20Analysis.pdf)<br>
-         &emsp;&emsp;&emsp;📝 Practice [InterviewMaster](https://www.interviewmaster.ai/) & [HackerRank](https://www.hackerrank.com/domains/sql) & [LeetCode](https://leetcode.com/studyplan/top-sql-50/) & [DataLemur](https://datalemur.com/)
+         &emsp;&emsp;&emsp;📝 Practice [InterviewMaster](https://www.interviewmaster.ai/) & [HackerRank](https://www.hackerrank.com/domains/sql) & [LeetCode](https://leetcode.com/studyplan/top-sql-50/) & [DataLemur](https://datalemur.com/) & [SQLBolt](https://sqlbolt.com/)
 
 **12. DWH** : *A system used for reporting - A core component of business intelligence.*<br>
 &emsp;&emsp;&emsp;&emsp; *Mostly used by Data Engineers.*<br>
@@ -192,6 +202,7 @@ Note: it's already mentioned in the above probability course <br>
          &emsp;&emsp;&emsp;📹 [Course - Coursera](https://www.coursera.org/learn/practical-time-series-analysis)<br>
          &emsp;&emsp;&emsp;📕 [Book](https://www.oreilly.com/library/view/practical-time-series/9781492041641/?fbclid=IwAR20cq7hAdWf6voOd61u-pNzZCHvB0rZhT_BUoGTAXxPBhhi82p8BhxLEsI)<br>
          &emsp;&emsp;&emsp;📕 [fbprohet](https://facebook.github.io/prophet/docs/quick_start.html)<br>
+         &emsp;&emsp;&emsp;📕 [Forecasting: Principles and Practice, 3rd Edition](https://otexts.com/fpp3/)<br>
          &emsp;&emsp;&emsp;📹 Arabic Source [Video1](https://www.youtube.com/watch?v=TvhaHPq6xLU&list=TLPQMjYwNzIwMjEPGXX6392WJA&index=1) & [Video2](https://www.youtube.com/watch?v=mipF7mRVpk0&list=TLPQMjYwNzIwMjEPGXX6392WJA&index=2)<br>
   
 <h4><i>At The end of the Beginner phase apply what you've learned on a project.</i></h4>
@@ -228,6 +239,8 @@ Note: it's already mentioned in the above probability course <br>
          &emsp;&emsp;&emsp;📹 [Hesham Asem - Arabic content](https://www.youtube.com/c/HeshamAsem/playlists)<br>
          &emsp;&emsp;&emsp;📹 [IBM ML with Python](https://www.coursera.org/learn/machine-learning-with-python)<br>
          &emsp;&emsp;&emsp;📹 [Machine Learning From Scratch - YouTube (Python Engineer)](https://www.youtube.com/watch?v=ngLyX54e1LU&list=PLqnslRFeH2Upcrywf-u2etjdxxkL8nl7E)<br>
+         &emsp;&emsp;&emsp;📹 [scikit-learn MOOC - Official](https://inria.github.io/scikit-learn-mooc/)<br>
+         &emsp;&emsp;&emsp;📕 [XGBoost](https://xgboost.readthedocs.io/) & [LightGBM](https://lightgbm.readthedocs.io/)<br>
          &emsp;&emsp;&emsp;📕 Hands On ML ([1st](https://drive.google.com/file/d/1uro1p6SlYolSkF0fbFKau0pOQ9ENZqny/view?usp=sharing) & [2nd](https://drive.google.com/file/d/1rS95FTNfiVG4WjGnPjd73GqrmEKey4N1/view?usp=sharing) & [3rd](https://drive.google.com/file/d/11VeqPJw8s9SC9Ru7IVeQhiTyV_9TliOE/view?usp=sharing)) Editions | Code: [![View on Github](https://img.shields.io/badge/Examples-Notebooks-orange?logo=Github)](https://github.com/ageron/handson-ml?fbclid=IwAR3s31KlwkLKyrEwuEd4UMOcvHN1Q9Z2LLGzPg5vP4UKSwjriHxU0uO405c)<br>
          &emsp;&emsp;&emsp;📹 [ML Algorithms in Practice](https://www.coursera.org/specializations/machine-learning-algorithms-real-world?utm_medium=email&utm_source=marketing&utm_campaign=A39CcMUuEempyReieZALEQ)<br>
          &emsp;&emsp;&emsp;📹 [ML scientist](https://learn.datacamp.com/career-tracks/machine-learning-scientist-with-python?version=1)<br>
@@ -250,6 +263,10 @@ APIs <br>
          &emsp;&emsp;&emsp;📹 [Intermediate SQL - DataCamp](https://learn.datacamp.com/courses/joining-data-in-postgresql)<br>
          &emsp;&emsp;&emsp;📹 [More advanced SQL](https://www.coursera.org/lecture/data-driven-astronomy/more-advanced-sql-GDmo5)<br>
 
+**6. A/B Testing & Causal Inference**<br>
+         &emsp;&emsp;&emsp;📹 [A/B Testing by Google - Udacity](https://www.udacity.com/course/ab-testing--ud257)<br>
+         &emsp;&emsp;&emsp;📕 [Causal Inference for the Brave and True](https://matheusfacure.github.io/python-causality-handbook/)<br>
+         &emsp;&emsp;&emsp;📕 [The Effect](https://theeffectbook.net/)<br>
 **7. Feature Engineering**<br>
          &emsp;&emsp;&emsp;📕 [Tutorial](https://www.kaggle.com/learn/feature-engineering)<br>
          &emsp;&emsp;&emsp;📕 [Article](https://www.medium.com/m/global-identity?redirectUrl=https%3A%2F%2Ftowardsdatascience.com%2Ffeature-engineering-for-machine-learning-3a5e293a5114)<br>
@@ -257,6 +274,7 @@ APIs <br>
 **8. interpret Shapley-based explanations of ML models.**<br/>
         &emsp;&emsp;&emsp;📕 [SHAP](https://shap.readthedocs.io/en/latest/)<br/>
         &emsp;&emsp;&emsp;📕 [Kaggle ML explainability](https://www.kaggle.com/learn/machine-learning-explainability)<br/>
+        &emsp;&emsp;&emsp;📕 [Interpretable Machine Learning - Book](https://christophm.github.io/interpretable-ml-book/)<br>
 <h4><i>After finishing this level apply to 2 or 3 good sized projects.</i></h4>
 
 <i>Read this book, please</i> :open_book: [Introduction to Statistical Learning with Applications in R](https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/main/Books/Introduction%20to%20Statistical%20Learning%20with%20Applications%20in%20R.pdf) بقولك اقرأه<img src="https://c.tenor.com/SOVMSXmWB1kAAAAi/tony-star-jumping.gif" width="35"><br>
@@ -265,6 +283,8 @@ APIs <br>
 
 **1. Deep Learning** <br>
         &emsp;&emsp;&emsp;📹 [Deep Learning Fundamentals](https://www.youtube.com/playlist?list=PLZbbT5o_s2xq7LwI2y8_QtvuXZedL6tQU)<br>
+        &emsp;&emsp;&emsp;📹 [Neural Networks - 3Blue1Brown](https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi)<br>
+        &emsp;&emsp;&emsp;📹 [Neural Networks: Zero to Hero - Andrej Karpathy](https://karpathy.ai/zero-to-hero.html)<br>
         &emsp;&emsp;&emsp;📹 [Introduction to
 Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7mlHvdvs4sMUm2D6RLYVwFpp2nT2t1Zj1GGy3QAWQvQ)<br>
         &emsp;&emsp;&emsp;📹 [Specialization](https://www.coursera.org/specializations/deep-learning)<br>
@@ -274,6 +294,7 @@ Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7m
         &emsp;&emsp;&emsp;📹 [Stanford Lecture - Convolutional Neural Networks for Visual Recognition](https://www.youtube.com/watch?v=vT1JzLTH4G4&list=PL3FW7Lu3i5JvHM8ljYj-zLfQRF3EO8sYv)<br>
         &emsp;&emsp;&emsp;📹 [University of Waterloo - ML / DL](https://www.youtube.com/playlist?list=PLdAoL1zKcqTW-uzoSVBNEecKHsnug_M0k)<br>
         &emsp;&emsp;&emsp;📕 [Deep Learning for coders with fastai & PyTorch](https://dl.ebooksworld.ir/books/Deep.Learning.for.Coders.with.fastai.and.PyTorch.Howard.Gugger.OReilly.9781492045526.EBooksWorld.ir.pdf)<br>
+        &emsp;&emsp;&emsp;📕 [Understanding Deep Learning](https://udlbook.github.io/udlbook/)<br>
 
 
 **2. Tensorflow**<br>
@@ -287,6 +308,7 @@ Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7m
         &emsp;&emsp;&emsp;📹 [PyTorch - Dr. Data Science - Youtube](https://www.youtube.com/watch?v=vVQs4h6HUvA&list=PLLeO8f6PhlKb_FAC7qxOBtxT9-8EPDAqk)<br>
         &emsp;&emsp;&emsp;📹 [Pytorch Tutorial - Aladdin - Youtube](https://www.youtube.com/watch?v=2S1dgHpqCdk&list=PLhhyoLH6IjfxeoooqP9rhU3HJIAVAJ3Vz)<br>
         &emsp;&emsp;&emsp;📹 [PyTorch Course (2022) - Youtube](https://www.youtube.com/watch?v=v43SlgBcZ5Y&list=PLkdGijFCNuVk9fO1IMfdV1Igob0FUHhkB)<br>
+        &emsp;&emsp;&emsp;📕 [PyTorch Official Tutorials](https://pytorch.org/tutorials/)<br>
         &emsp;&emsp;&emsp;📕 [Deep Learning With Pytorch](https://drive.google.com/file/d/1-KG_ufeg7zw2iLgG5RrJSFpyonLwulgF/view?usp=sharing)<br>
         &emsp;&emsp;&emsp;📕 [Machine Learning with PyTorch and Scikit-Learn -2022](https://dl.ebooksworld.ir/books/Machine.Learning.with.PyTorch.and.Scikit-Learn.Sebastian.Raschka.Packt.9781801819312.EBooksWorld.ir.pdf)<br>
 
@@ -317,6 +339,18 @@ Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7m
         &emsp;&emsp;&emsp;📹 How ChatGPTs / Transformers work?[1](https://www.youtube.com/watch?v=bQ5BoolX9Ag) - [2](https://jalammar.github.io/how-gpt3-works-visualizations-animations/) - [3](https://jalammar.github.io/illustrated-transformer/) *overview & Maths behind*<br>
         &emsp;&emsp;&emsp;📹 [Prompt Engineering](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/prompt-engineering/) | ([Ar](https://www.youtube.com/watch?v=A-sNuzZgY8g&list=PLvLvlVqNQGHDNUshQJBWWCIRGgC0PN7VL)) *If you want to get the most out of LLMs*<br>
         &emsp;&emsp;&emsp;📹 [LLMOps](https://fullstackdeeplearning.com/llm-bootcamp/spring-2023/llmops/) *A Lec going through the entire LLM pipeline*<br>
+        &emsp;&emsp;&emsp;📹 [Intro to Large Language Models - Andrej Karpathy](https://www.youtube.com/watch?v=zjkBMFhNj_g) then [Build GPT from Scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY)<br>
+        &emsp;&emsp;&emsp;📹 [Stanford CS336: Language Modeling from Scratch](https://cs336.stanford.edu/)<br>
+        &emsp;&emsp;&emsp;📹 [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) *Transformers, fine-tuning and datasets*<br>
+        &emsp;&emsp;&emsp;📕 [Build a Large Language Model from Scratch](https://github.com/rasbt/LLMs-from-scratch)<br>
+&emsp;🔸*RAG & AI Agents* <br>
+        &emsp;&emsp;&emsp;📹 [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) *RAG, vector search, evaluation and monitoring*<br>
+        &emsp;&emsp;&emsp;📹 [Arabic - mini RAG (Abu Bakr Soliman)](https://github.com/bakrianoo/mini-rag)<br>
+        &emsp;&emsp;&emsp;📹 [AI Agents Course - Hugging Face](https://huggingface.co/learn/agents-course)<br>
+        &emsp;&emsp;&emsp;📕 [Prompt Engineering Guide](https://www.promptingguide.ai/)<br>
+        &emsp;&emsp;&emsp;📕 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) *Connects AI apps to your tools and data*<br>
+        &emsp;&emsp;&emsp;📕 [LangGraph](https://www.langchain.com/langgraph) & [LlamaIndex](https://docs.llamaindex.ai/)<br>
+        &emsp;&emsp;&emsp;📕 [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/)<br>
 
 
 **6. Inferential Statistics** <br>
@@ -332,11 +366,15 @@ Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7m
         &emsp;&emsp;&emsp;📹 [TensorFlow: Data and Deployment Specialization](https://www.coursera.org/specializations/tensorflow-data-and-deployment)<br>
         &emsp;&emsp;&emsp;📹 [Deploy Models with TensorFlow Serving and Flask](https://www.coursera.org/projects/deploy-models-tensorflow-serving-flask)<br>
         &emsp;&emsp;&emsp;📹 [How to Deploy a Machine Learning Model to Google Cloud - Daniel Bourke](https://www.youtube.com/watch?v=fw6NMQrYc6w)<br>
+        &emsp;&emsp;&emsp;📕 [FastAPI](https://fastapi.tiangolo.com/) & [Docker](https://docs.docker.com/get-started/)<br>
+        &emsp;&emsp;&emsp;📕 [Streamlit](https://docs.streamlit.io/) & [Gradio](https://www.gradio.app/guides/quickstart) *Turn your model into a demo, then host it free on [Hugging Face Spaces](https://huggingface.co/spaces)*<br>
         &emsp;&emsp;&emsp;if you`re interested in more deployment methods, search for (_FastAPI - Heroku - chitra_)<br>
         
 **9. MLOps** : is a combination of Model Deployment, Model Serving, Model Monitoring, and Model Maintenance.       
         &emsp;&emsp;&emsp;🔗 [MLOps-zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp)<br>
         &emsp;&emsp;&emsp;🔗 [MLOps-guide](https://github.com/Nyandwi/machine_learning_complete/blob/main/010_mlops/1_mlops_guide.md)<br>
+        &emsp;&emsp;&emsp;🔗 [MLflow](https://mlflow.org/docs/latest/) *Experiment tracking and model registry*<br>
+        &emsp;&emsp;&emsp;🔗 [Made With ML](https://madewithml.com/)<br>
         &emsp;&emsp;&emsp;📕 [Practical MLOps](https://drive.google.com/file/d/17RhXQ2ix6rFMaas3HI7bnM_GL8lS7u3f/view?usp=sharing)<br>
 **10. Probabilistic Graphical Models**    
         &emsp;&emsp;&emsp;📹 [Specialization - Coursera](https://www.coursera.org/specializations/probabilistic-graphical-models)<br>
@@ -374,6 +412,8 @@ English | Arabic | Book
 :movie_camera: [Git - Udacity](https://www.udacity.com/course/version-control-with-git--ud123) | :movie_camera: [شخبط وانت مطمن ](https://www.youtube.com/watch?v=Q6G-J54vgKc)🚀 | :closed_book: [Pro Git](https://git-scm.com/book/en/v2)
 📖 [w3schools](https://www.w3schools.com/git/) | :movie_camera: [almadrasa](https://almdrasa.com/tracks/programming-foundations/courses/git-github/)
 &emsp; | :movie_camera: [Elzero](https://www.youtube.com/playlist?list=PLDoPjvoNmBAw4eOj58MZPakHjaO3frVMF) 
+:movie_camera: [Linux - Linux Journey](https://labex.io/linuxjourney) | &emsp; | :closed_book: [The Linux Command Line](https://linuxcommand.org/tlcl.php)
+:movie_camera: [Docker - TechWorld with Nana](https://www.youtube.com/watch?v=3c-iBn73dDE) | &emsp; | :closed_book: [Docker Docs](https://docs.docker.com/get-started/)
 
 ***       
 ### :pushpin: **More Books :atom::atom: [:pushpin: Check This!](https://drive.google.com/drive/folders/1iW7IPrVUqsHumgXUMH_rgeBLpJjRDCmJ?usp=sharing)** 	<br>
@@ -448,6 +488,8 @@ When we talk about top data science competitions, [**Kaggle**](https://www.kaggl
         - [Topcoder](https://www.topcoder.com/challenges)<br>
         - [CrowdANALYTIX Community](https://www.crowdanalytix.com/community)<br>
         - [Bitgrit](https://bitgrit.net/)<br>
+        - [Zindi](https://zindi.africa/)<br>
+        - [AIcrowd](https://www.aicrowd.com/)<br>
 
         
 ***
@@ -514,6 +556,8 @@ Podcasts  | About      | Produced by
          [Alex The Analyst - YouTube📺](https://www.youtube.com/@AlexTheAnalyst/playlists)<br>
          [FWD - (The 3 Levels)](https://egfwd.com/?fbclid=IwAR1phYmHHgi0L4E9nOPZcSfAdHWsDs9EvBh3dJgO6gXN4B1A-nV8vspGggs)<br>
          [Arabic - ITI - BI Dev Track](https://github.com/Moataz-Elmesmary/ITI-Business-Intelligence-Development)<br>
+         [Power BI Data Analyst - PL-300](https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/)<br>
+         BI Developer: [SSAS](https://learn.microsoft.com/en-us/analysis-services/) & [SSRS](https://learn.microsoft.com/en-us/sql/reporting-services/create-deploy-and-manage-mobile-and-paginated-reports) & [Microsoft Fabric](https://learn.microsoft.com/en-us/fabric/)<br>
         *Note: A good knowledge & projects in just [Excel](https://www.coursera.org/learn/excel-basics-data-analysis-ibm), SQL & Power BI / Tableau can bring you great opportunities*.<br>
         &emsp;&emsp;-<img src="https://raw.githubusercontent.com/mrankitgupta/66DaysOfData/60139fb461ef56a19afd68ea4094f6069f27ce49/icons8-microsoft-excel%20(1).svg" alt="excel" width="25" height="25"/> Excel More Resources: ([Arabic 1📹](https://www.youtube.com/watch?v=9Z5MPeyuLhg&t=397s) - [Arabic 2📹](https://www.youtube.com/watch?v=uRs8_EJqTFo&list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-&pp=iAQB) - [Books :page_facing_up: and cheat sheets for revising](https://drive.google.com/drive/folders/1CAUKDb5jv1pMez1WO74ogkpX44UMW_ky))<br>
 <p align="center">
@@ -529,6 +573,11 @@ Podcasts  | About      | Produced by
          [Roadmap 2](https://www.educba.com/data-engineer-roadmap/)<br> 
          [Roadmap 3](https://github.com/datastacktv/data-engineer-roadmap)<br>
          [IBM Data Engineering Professional Certificate](https://www.coursera.org/professional-certificates/ibm-data-engineer)<br>
+         [Data Engineering Zoomcamp](https://github.com/DataTalksClub/data-engineering-zoomcamp) - *(Free, starts from Docker and ends with a full project)*<br>
+         Spark: [PySpark - Getting Started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html) & [Databricks Free Edition](https://www.databricks.com/learn/free-edition) & [Delta Lake](https://delta.io/) & [Iceberg](https://iceberg.apache.org/)<br>
+         Pipelines: [Airflow](https://airflow.apache.org/docs/) & [Astronomer Academy](https://academy.astronomer.io/) & [dbt Learn](https://learn.getdbt.com/)<br>
+         Streaming: [Kafka - Confluent Developer](https://developer.confluent.io/)<br>
+         Cloud: [Azure DP-900](https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/) or [AWS Skill Builder](https://skillbuilder.aws/) or [Google Cloud - Data Engineer Path](https://www.skills.google/paths/16) & [Snowflake](https://learn.snowflake.com/) *Pick one cloud and stick to it.*<br>
         *Note: A good knowledge & projects in SQL, Python, Apache [Spark](https://www.udacity.com/course/learn-spark-at-udacity--ud2002)/Hadoop, Data Modeling and [[Data Warehouse](https://www.coursera.org/learn/dwdesign) - {Arabic-[Starting from the 7th video](https://www.youtube.com/playlist?list=PLxNoJq6k39G_m6DYjpz-V92DkaQEiXxkF)} can bring you great opportunities. Start with them then go for the other tools,concepts and cloud platforms*.<br>
 ***
 <details><summary>:file_folder: <b>CV / Resumes :memo: </b> &emsp;
