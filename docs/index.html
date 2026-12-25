@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Science Roadmap 2027</title>
+<meta name="description" content="Data Science Roadmap 2027 by Moataz Elmesmary: six career routes, step by step, with 360+ English and Arabic resources.">
+<meta name="author" content="Moataz Elmesmary">
+<meta property="og:title" content="Data Science Roadmap 2027 · Moataz Elmesmary">
+<meta property="og:description" content="Six career routes, step by step, with 360+ English and Arabic resources.">
+<meta property="og:image" content="https://raw.githubusercontent.com/Moataz-Elmesmary/Data-Science-Roadmap/main/docs/assets/preview.jpg">
+<meta name="theme-color" content="#04080e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304080e'/%3E%3Cpath d='M14 46V32m12 14V22m12 24V28m12 18V14' stroke='%23ff6a2b' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M14 46V32m12 14V22' stroke='%2347c8cf' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>body{background:#04080e;opacity:0;animation:show .01s 4s forwards}@keyframes show{to{opacity:1}}</style><!-- no unstyled flash: styles.css shows the page, or this does after 4 s -->
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<a class="skip" href="#route" data-i18n="skip">Skip to the roadmap</a>
+
+<header class="top" id="top">
+  <a class="brand" href="#hero">
+    <svg viewBox="0 0 40 32" aria-hidden="true"><path class="t" d="M5 27V17M15 27V9"/><path class="o" d="M25 27V14M35 27V5"/></svg>
+    <b data-i18n="name">Moataz Elmesmary</b>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#pick" data-i18n="navPick">Routes</a>
+    <a href="#route" data-i18n="navRoute">Roadmap</a>
+    <a href="#library" data-i18n="navLib">Resources</a>
+  </nav>
+  <button id="lang" type="button">عربي</button>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <h1><span data-i18n="h1a">Data Science</span> <span data-i18n="h1b">Roadmap 2027</span></h1>
+    <p class="lede" data-i18n="lede">Pick a job. Follow the steps. Start with the best free resource for each one, in English or Arabic.</p>
+    <div class="ctas">
+      <a class="btn main" id="start" href="#pick">Choose a route</a>
+      <button class="btn" id="quizOpen" type="button" data-i18n="quizCta">Not sure? Three questions</button>
+    </div>
+    <a class="by" href="#about">
+      <img src="assets/moataz.jpg" alt="" width="52" height="52">
+      <span><small data-i18n="by">Curated by</small> <b data-i18n="name">Moataz Elmesmary</b></span>
+    </a>
+  </div>
+  <p class="cap" id="cap" aria-hidden="true"></p>
+</section>
+
+<section class="pick" id="pick" aria-labelledby="pickT">
+  <h2 id="pickT" data-i18n="pickT">What do you want to become?</h2>
+  <div id="tracks"></div>
+</section>
+
+<section class="route" id="route" aria-labelledby="rT">
+  <nav class="bar" id="bar" aria-label="Steps">
+    <div class="bar-t"><b id="barN"></b><span id="barP"></span><button type="button" id="allBtn" popovertarget="all" data-i18n="all">All steps</button></div>
+    <div class="segs" id="segs"></div>
+  </nav>
+  <header class="r-head">
+    <h2 id="rT"></h2>
+    <p id="rD"></p>
+    <p class="r-meta" id="rMeta" aria-live="polite"></p>
+    <fieldset id="hours"><legend data-i18n="hours">Hours a week</legend></fieldset>
+  </header>
+  <div id="all" popover><div id="allIn"></div></div>
+  <ol class="steps" id="steps"></ol>
+  <div class="r-end" id="rEnd"></div>
+</section>
+
+<section class="band lib" id="library">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="libT">Every resource, one place</h2>
+      <p id="libL"></p>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="vh" data-i18n="search">Search</span><input id="q" type="search" autocomplete="off"></label>
+      <label class="tg"><input type="checkbox" id="f-ar"><span data-i18n="fAr">Arabic</span></label>
+      <label class="tg"><input type="checkbox" id="f-free"><span data-i18n="fFree">Free only</span></label>
+      <label class="tg"><input type="checkbox" id="f-new"><span data-i18n="fNew">New in 2027</span></label>
+    </div>
+    <div class="split">
+      <div class="index">
+        <label class="pk"><span class="vh" data-i18n="topic">Topic</span><select id="topicSel"></select></label>
+        <nav id="index" aria-label="Topics"></nav>
+      </div>
+      <div id="shelf" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="about" id="about">
+  <div class="about-in">
+    <img class="photo" src="assets/moataz.jpg" width="460" height="460" alt="Moataz Elmesmary">
+    <div>
+      <h2 data-i18n="name">Moataz Elmesmary</h2>
+      <p data-i18n="aTxt">I keep this roadmap free and open source under the MIT licence. If it helped you, star it so it reaches someone who is just starting.</p>
+      <div class="ctas">
+        <a class="btn main" id="star" href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap" data-i18n="star">Star on GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/MoatazElmesmary/">LinkedIn</a>
+      </div>
+      <nav class="more" aria-label="Links">
+        <a href="https://www.facebook.com/MoatazElmesmary/">Facebook</a>
+        <a href="https://twitter.com/MoatazElmesmary">X</a>
+        <a href="https://www.youtube.com/watch?v=HbIPJuvzRLk" data-i18n="video">Roadmap video</a>
+        <a href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/issues/new" data-i18n="suggest">Suggest a resource</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<dialog id="quiz" aria-labelledby="qzT"><div id="qz"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="field.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
