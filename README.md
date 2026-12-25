@@ -32,7 +32,7 @@ This repository is intended to provide a free Self-Learning Roadmap to learn the
 
 > [!IMPORTANT]
 > **Before we start:** if you don't know what Data Science is, the project life cycle (from business understanding to deployment), which programming language you should go for, the job descriptions, the soft and hard skills needed, the applications, or the most common mistakes, then
-> :pushpin: **[this video](https://www.youtube.com/watch?v=5zRvq7CG6Zw) is for you** (highly recommended :heavy_check_mark:).
+> 📌 **[this video](https://www.youtube.com/watch?v=5zRvq7CG6Zw) is for you** (highly recommended :heavy_check_mark:).
 
 ## Data Science vs Data Analytics vs Data Engineering: what's the difference?
 
@@ -571,7 +571,7 @@ English | Arabic | Book
 
 ## 📚 More Books
 
-**[:pushpin: Check this!](https://drive.google.com/drive/folders/1iW7IPrVUqsHumgXUMH_rgeBLpJjRDCmJ?usp=sharing)**
+**[📌 Check this!](https://drive.google.com/drive/folders/1iW7IPrVUqsHumgXUMH_rgeBLpJjRDCmJ?usp=sharing)**
 
 <img align="right" width="250" height="197" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/b41c09b2-47c4-4ee3-b932-eb14b1c243bf">
 
@@ -819,7 +819,7 @@ Learn one deeply.
 
 <p align="center"><img src=".github/images/divider.svg" height="20" width="100%" alt=""></p>
 
-:pushpin: [<b><i>Data & AI Companies in Egypt</i></b>](https://trello.com/b/u4HH9Anu/data-ai-jobs-in-egypt) &emsp; - &emsp; [<i>AI/ML-Driven Companies in Egypt</i>](https://github.com/harryadel/AI-ML-Driven-Companies-In-Egypt)
+📌 [<b><i>Data & AI Companies in Egypt</i></b>](https://trello.com/b/u4HH9Anu/data-ai-jobs-in-egypt) &emsp; - &emsp; [<i>AI/ML-Driven Companies in Egypt</i>](https://github.com/harryadel/AI-ML-Driven-Companies-In-Egypt)
 
 <p align="center"><img src=".github/images/divider.svg" height="20" width="100%" alt=""></p>
 
