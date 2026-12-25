@@ -1,5 +1,3 @@
-### 🚀 [Open the interactive roadmap (English & عربي)](https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html)
-
 <img align="center" width="730" height="720" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/95f2d5a6-990b-46cf-90c1-098059a9c706">
 <h2>&emsp;&emsp;&emsp;&emsp; DATA SCIENCE ROADMAP :pirate_flag: 2026 </h2>
  
