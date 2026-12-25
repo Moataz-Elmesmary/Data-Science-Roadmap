@@ -263,6 +263,7 @@
   }
   addEventListener("scroll", scroll, { passive: true });
   addEventListener("resize", () => { wide = null; layout(); });
+  new ResizeObserver(() => { wide = null; layout(); }).observe(stage); // also covers a stylesheet that arrives late
   function labels(ps, k) {
     spots = ps;
     const bs = $("#labels").children, r = stage.getBoundingClientRect(), used = [];

@@ -357,13 +357,13 @@
   /* ---------- size and adaptive quality ---------- */
   let vw = 1, vh = 1, bhRT, sceneRT, q = phone ? 0.62 : 0.85, still = false, sized = "";
   const mem = { get() { try { return +localStorage.getItem("dsr26.tier") || 0; } catch (e) { return 0; } }, set(v) { try { localStorage.setItem("dsr26.tier", v); } catch (e) { /* storage unavailable */ } } };
-  let tier = clamp(mem.get() - 1, 0, 4); // start one step better than last time, in case that visit was unusually slow
+  let tier = clamp(mem.get() - 1, 0, 3); // start one step better than last time, in case that visit was unusually slow
   function size() {
     vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight;
     const key = [vw, vh, window.devicePixelRatio, tier].join();
     if (key === sized) return;
     sized = key;
-    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75) * (1 - tier * 0.13);
+    const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75) * (1 - tier * 0.1);
     renderer.setPixelRatio(1); renderer.setSize(Math.round(vw * dpr), Math.round(vh * dpr), false);
     const w = Math.round(vw * dpr), h = Math.round(vh * dpr), k = q * 0.8 ** tier / Math.max(1, dpr * 0.8);
     if (bhRT) { bhRT.dispose(); sceneRT.dispose(); }
@@ -425,7 +425,7 @@
     if (raw < 0.5 && ++frames > 4) { // the first frames after a change are always slower
       slow = slow ? slow * 0.9 + raw * 0.1 : raw;
       if (frames > 24 && slow > 0.025 && !still) {
-        if (tier < 4) { tier = Math.min(4, tier + Math.max(1, Math.round(Math.log(slow / 0.017) / 0.7))); mem.set(tier); size(); } else if (slow > 0.07) still = true;
+        if (tier < 3) { tier = Math.min(3, tier + Math.max(1, Math.round(Math.log(slow / 0.017) / 0.65))); mem.set(tier); size(); } else if (slow > 0.045) still = true;
         frames = 0; slow = 0;
       }
     }
@@ -497,6 +497,8 @@
 
   /* ---------- input ---------- */
   addEventListener("resize", size);
+  // the stylesheet can arrive after this script (htmlpreview), so follow the canvas itself, not only the window
+  new ResizeObserver(size).observe(canvas);
   addEventListener("pointermove", e => { if (e.pointerType === "mouse") { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = 1 - e.clientY / innerHeight * 2; if (still) wake(); } }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); view.on = false; document.documentElement.classList.add("no-gl"); });
