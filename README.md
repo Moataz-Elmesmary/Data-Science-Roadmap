@@ -1,7 +1,6 @@
-<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html"><img src="https://raw.githubusercontent.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/assets/banner.webp" width="100%" alt="Open the interactive Data Science Roadmap 2026"></a>
-
+<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html"><img src="https://raw.githubusercontent.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/assets/banner.webp" align="top" width="730" alt="Open the interactive Data Science Roadmap 2027"></a><br>
 <img align="center" width="730" height="720" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/95f2d5a6-990b-46cf-90c1-098059a9c706">
-<h2>&emsp;&emsp;&emsp;&emsp; DATA SCIENCE ROADMAP :pirate_flag: 2026 </h2>
+<h2>&emsp;&emsp;&emsp;&emsp; DATA SCIENCE ROADMAP :pirate_flag: 2027 </h2>
  
 ### Data Science Roadmap for anyone interested in how to break into the field!
 
