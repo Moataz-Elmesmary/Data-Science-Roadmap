@@ -36,7 +36,7 @@
     const m = new T3.ShaderMaterial(Object.assign({ vertexShader: FSQ, fragmentShader: frag, uniforms, depthTest: false, depthWrite: false }, extra));
     const s = new T3.Scene(), q = new T3.Mesh(quadGeo, m);
     q.frustumCulled = false; s.add(q);
-    return { m, u: uniforms, draw(target) { renderer.setRenderTarget(target); renderer.render(s, flatCam); } };
+    return { s, m, u: uniforms, draw(target) { renderer.setRenderTarget(target); renderer.render(s, flatCam); } };
   };
   const rt = (w, h, o) => new T3.WebGLRenderTarget(w, h, Object.assign({ type: T3.HalfFloatType, minFilter: T3.LinearFilter, magFilter: T3.LinearFilter, depthBuffer: false }, o));
 
@@ -235,6 +235,23 @@
     float k=smoothstep(.16,.24,r);float g=(pow(1.-r,3.)*1.1+k*pow(1.-r,2.2)*smoothstep(.35,.8,ray)*1.7)*smoothstep(1.,.6,r);
     gl_FragColor=vec4(vec3(1.,.36,.10)*g*uDone*.42,1.);}`;
 
+  const planetMat = u => new T3.ShaderMaterial({ uniforms: u, vertexShader: planetVert, fragmentShader: planetFrag });
+  const coronaMat = u => new T3.ShaderMaterial({ uniforms: u, vertexShader: board, fragmentShader: coronaFrag, transparent: true, depthWrite: false, blending: T3.AdditiveBlending });
+  const ringMat = u => new T3.ShaderMaterial({ uniforms: u, side: T3.DoubleSide, transparent: true, depthWrite: false,
+    vertexShader: `varying vec3 vO;void main(){vO=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader: NOISE + `uniform vec3 uB,uC;uniform float uSeed,uDone;varying vec3 vO;void main(){float r=length(vO.xy);
+            float a=smoothstep(.25,.7,vn(vec3(r*13.,uSeed,0.))*.7+vn(vec3(r*41.,uSeed,2.))*.3)*smoothstep(1.35,1.45,r)*smoothstep(2.25,2.,r);
+            gl_FragColor=vec4(mix(mix(uB,uC,vn(vec3(r*9.,1.,uSeed))),vec3(1.,.5,.2)*1.6,uDone*.7)*1.15,a*.78);}` });
+  const roadMat = u => new T3.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: T3.AdditiveBlending,
+    vertexShader: `varying float vS;varying float vZ;uniform float uN;void main(){vS=uv.x*uN;vec4 mv=modelViewMatrix*vec4(position,1.);vZ=-mv.z;gl_Position=projectionMatrix*mv;}`,
+    fragmentShader: `varying float vS,vZ;uniform float uD,uT;void main(){float lit=step(vS,uD);
+        float dash=smoothstep(.42,.5,abs(fract(vS*9.-uT*.35)-.5)+.12);float pulse=exp(-pow((fract(vS*.25-uT*.22)-.5)*9.,2.));
+        vec3 c=mix(vec3(.55,.68,1.)*dash*.55,vec3(1.,.45,.14)*(1.+2.4*pulse),lit);gl_FragColor=vec4(c*smoothstep(.6,2.2,vZ)*smoothstep(95.,20.,vZ),1.);}` });
+  // never drawn: holds one compiled copy of each material, so changing route or the first explosion never waits for the GPU driver
+  const warm = new T3.Group();
+  [planetMat, coronaMat, ringMat, roadMat].forEach(f => warm.add(new T3.Mesh(quadGeo, f({}))));
+  warm.visible = false; scene.add(warm);
+
   let stops = [], road = null, mir = 1;
   const Z0 = 17, GAP = 4.2, W = 1.18;
   const posAt = u => {
@@ -254,19 +271,14 @@
       s.r = 0.68 + (h % 7) * 0.05 + s.phase * 0.07;
       s.k = s.done ? 1 : 0; s.born = 0.05 * i;
       s.u = { uSeed: { value: (h % 97) * 0.37 }, uType: { value: type }, uDone: { value: s.k }, uT: time, uA: { value: pal[0] }, uB: { value: pal[1] }, uC: { value: pal[2] }, uP: { value: p } };
-      s.m = new T3.Mesh(sphere, new T3.ShaderMaterial({ uniforms: s.u, vertexShader: planetVert, fragmentShader: planetFrag }));
+      s.m = new T3.Mesh(sphere, planetMat(s.u));
       s.m.rotation.set(0.3 + (h % 5) * 0.08, h, 0.2);
       g.add(s.m);
       s.cu = { uS: { value: s.r * 5 }, uT: time, uDone: { value: s.k }, uSeed: { value: h % 31 } };
-      const cor = new T3.Mesh(quadGeo, new T3.ShaderMaterial({ uniforms: s.cu, vertexShader: board, fragmentShader: coronaFrag, transparent: true, depthWrite: false, blending: T3.AdditiveBlending }));
+      const cor = new T3.Mesh(quadGeo, coronaMat(s.cu));
       cor.frustumCulled = false; cor.renderOrder = 2; g.add(cor);
       if (s.phase === 3 || (s.phase === 2 && h % 2)) {
-        const rg = new T3.Mesh(new T3.RingGeometry(1.35, 2.25, 96, 1), new T3.ShaderMaterial({
-          uniforms: { uB: { value: pal[1] }, uC: { value: pal[2] }, uSeed: s.u.uSeed, uDone: s.u.uDone }, side: T3.DoubleSide, transparent: true, depthWrite: false,
-          vertexShader: `varying vec3 vO;void main(){vO=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-          fragmentShader: NOISE + `uniform vec3 uB,uC;uniform float uSeed,uDone;varying vec3 vO;void main(){float r=length(vO.xy);
-            float a=smoothstep(.25,.7,vn(vec3(r*13.,uSeed,0.))*.7+vn(vec3(r*41.,uSeed,2.))*.3)*smoothstep(1.35,1.45,r)*smoothstep(2.25,2.,r);
-            gl_FragColor=vec4(mix(mix(uB,uC,vn(vec3(r*9.,1.,uSeed))),vec3(1.,.5,.2)*1.6,uDone*.7)*1.15,a*.78);}` }));
+        const rg = new T3.Mesh(new T3.RingGeometry(1.35, 2.25, 96, 1), ringMat({ uB: { value: pal[1] }, uC: { value: pal[2] }, uSeed: s.u.uSeed, uDone: s.u.uDone }));
         rg.userData.own = true; rg.rotation.set(1.25, 0.32 - (h % 3) * 0.2, 0); rg.scale.setScalar(s.r); rg.renderOrder = 1; g.add(rg);
       }
       g.position.copy(p); g.scale.setScalar(0.001);
@@ -275,11 +287,7 @@
     class Road extends T3.Curve { getPoint(t, o) { return (o || new V3()).copy(posAt(t * (stops.length - 1))); } }
     const u = road ? road.material.uniforms : { uT: time, uN: { value: 1 }, uD: { value: 0 } };
     u.uN.value = stops.length - 1;
-    road = new T3.Mesh(new T3.TubeGeometry(new Road(), stops.length * 16, 0.022, 6, false), new T3.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: T3.AdditiveBlending,
-      vertexShader: `varying float vS;varying float vZ;uniform float uN;void main(){vS=uv.x*uN;vec4 mv=modelViewMatrix*vec4(position,1.);vZ=-mv.z;gl_Position=projectionMatrix*mv;}`,
-      fragmentShader: `varying float vS,vZ;uniform float uD,uT;void main(){float lit=step(vS,uD);
-        float dash=smoothstep(.42,.5,abs(fract(vS*9.-uT*.35)-.5)+.12);float pulse=exp(-pow((fract(vS*.25-uT*.22)-.5)*9.,2.));
-        vec3 c=mix(vec3(.55,.68,1.)*dash*.55,vec3(1.,.45,.14)*(1.+2.4*pulse),lit);gl_FragColor=vec4(c*smoothstep(.6,2.2,vZ)*smoothstep(95.,20.,vZ),1.);}` }));
+    road = new T3.Mesh(new T3.TubeGeometry(new Road(), stops.length * 16, 0.022, 6, false), roadMat(u));
     road.userData.own = true; road.frustumCulled = false; scene.add(road);
     syncRoad();
     at.t = cur; born = clock;
@@ -347,9 +355,14 @@
       gl_FragColor=vec4(x*uFade,1.);}`, outU);
 
   /* ---------- size and adaptive quality ---------- */
-  let vw = 1, vh = 1, bhRT, sceneRT, q = phone ? 0.62 : 0.85, tier = 0, still = false;
+  let vw = 1, vh = 1, bhRT, sceneRT, q = phone ? 0.62 : 0.85, still = false, sized = "";
+  const mem = { get() { try { return +localStorage.getItem("dsr26.tier") || 0; } catch (e) { return 0; } }, set(v) { try { localStorage.setItem("dsr26.tier", v); } catch (e) { /* storage unavailable */ } } };
+  let tier = clamp(mem.get() - 1, 0, 4); // start one step better than last time, in case that visit was unusually slow
   function size() {
     vw = canvas.clientWidth || innerWidth; vh = canvas.clientHeight || innerHeight;
+    const key = [vw, vh, window.devicePixelRatio, tier].join();
+    if (key === sized) return;
+    sized = key;
     const dpr = Math.min(window.devicePixelRatio || 1, phone ? 1.5 : 1.75) * (1 - tier * 0.13);
     renderer.setPixelRatio(1); renderer.setSize(Math.round(vw * dpr), Math.round(vh * dpr), false);
     const w = Math.round(vw * dpr), h = Math.round(vh * dpr), k = q * 0.8 ** tier / Math.max(1, dpr * 0.8);
@@ -400,16 +413,22 @@
   }
 
   /* ---------- frame ---------- */
-  let clock = 0, born = 0, last = 0, raf = 0, dirty = 3, slow = 0, frames = 0, nextNova = 5, onLabels = null, feed = 0;
+  let clock = 0, born = 0, last = 0, raf = 0, dirty = 3, slow = 0, frames = 0, nextNova = 5, onLabels = null, feed = 0, ready = false;
   const tmp = new V3();
-  function wake() { dirty = 4; if (!raf && view.on && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+  function wake() { dirty = 4; if (ready && !raf && view.on && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
 
   function frame(now) {
     raf = 0;
     const raw = last ? (now - last) / 1000 : 0.016, dt = Math.min(raw, 0.05); last = now;
     if (!view.on || document.hidden) return;
     // step quality down when frames take too long; on very weak devices only draw while something moves
-    if (raw < 0.5) { slow = slow * 0.94 + raw * 0.06; if (++frames > 45 && slow > 0.027 && !still) { frames = 0; if (tier < 4) { tier++; size(); } else if (slow > 0.07) still = true; } }
+    if (raw < 0.5 && ++frames > 4) { // the first frames after a change are always slower
+      slow = slow ? slow * 0.9 + raw * 0.1 : raw;
+      if (frames > 24 && slow > 0.025 && !still) {
+        if (tier < 4) { tier = Math.min(4, tier + Math.max(1, Math.round(Math.log(slow / 0.017) / 0.7))); mem.set(tier); size(); } else if (slow > 0.07) still = true;
+        frames = 0; slow = 0;
+      }
+    }
     const calm = reduced || still;
     if (!calm) { clock += dt; time.value = clock; }
     step(dt, calm);
@@ -483,6 +502,8 @@
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); view.on = false; document.documentElement.classList.add("no-gl"); });
 
   size();
+  // compile every shader in the background first, so the page never freezes while the scene gets ready
+  Promise.all([[scene, cam], [bh.s, flatCam], [out.s, flatCam]].map(a => renderer.compileAsync(...a))).catch(() => {}).then(() => { ready = true; wake(); });
   window.SPACE = {
     setRoute,
     go(i) { at.t = i; wake(); },

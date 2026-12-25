@@ -1,8 +1,9 @@
 <p align="center">
-<img width="730" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/95f2d5a6-990b-46cf-90c1-098059a9c706" alt="Data Science Roadmap">
+<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html"><img align="top" width="730" src="docs/assets/banner.webp" alt="Open the interactive Data Science Roadmap 2027"></a><br>
+<img align="top" width="730" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/95f2d5a6-990b-46cf-90c1-098059a9c706" alt="Data Science Roadmap">
 </p>
 
-<h1 align="center">Data Science Roadmap 2026 :pirate_flag:</h1>
+<h1 align="center">Data Science Roadmap 2027 :pirate_flag:</h1>
 
 <p align="center"><b>A free, self-paced roadmap for anyone who wants to break into Data Science, Data Analysis, BI Development, Data Engineering or ML / AI Engineering. No background needed.</b></p>
 
@@ -17,12 +18,8 @@
 <a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html"><img src="https://img.shields.io/badge/%F0%9F%97%BA%EF%B8%8F%20Open%20the%20interactive%20roadmap-English%20%7C%20%D8%B9%D8%B1%D8%A8%D9%8A-d6127e?style=for-the-badge" alt="Open the interactive roadmap"></a>
 </p>
 
-<p align="center">
-<a href="https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html"><img src="docs/assets/banner.webp" width="100%" alt="The interactive roadmap: a black hole with the title Data Science Roadmap 2026"></a>
-</p>
-
 > [!TIP]
-> **New in 2026: an [interactive version](https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
+> **New in 2027: an [interactive version](https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
 
 <p align="center">
 <a href="#-choose-your-route">Routes</a> •
@@ -109,7 +106,7 @@ On the [interactive roadmap](https://htmlpreview.github.io/?https://github.com/M
 * :video_camera: / 📹 Video content
 * :closed_book: / 📕 Online article / book
 * 📝 Practice
-* 🆕 Added in the 2026 update
+* 🆕 Added in the 2027 update
 * (Ar) Arabic content
 
 ### 💡 Roadmap explanation ▶️ [YouTube video](https://youtu.be/HbIPJuvzRLk) :movie_camera:<img src="https://media.giphy.com/media/mBYkXvLxkHZFmqBHIC/giphy.gif" width=50px height=40px>
@@ -363,7 +360,7 @@ APIs <br>
 &emsp;&emsp;&emsp;📹 [Specialization](https://www.coursera.org/specializations/tensorflow-in-practice)<br>
 &emsp;&emsp;&emsp;📹 [YouTube](https://www.youtube.com/playlist?list=PLZbbT5o_s2xrwRnXk_yCPtnqqo4_u2YGL)<br>
 &emsp;&emsp;&emsp;📕 [Keras: getting started](https://keras.io/getting_started/)<br>
-###### <i>In 2026 PyTorch is the default for research and most new projects, and the Hugging Face ecosystem is built on it. TensorFlow / Keras is still common in existing production systems and on mobile. Learn one well; switching later is easy.</i>
+###### <i>In 2027 PyTorch is the default for research and most new projects, and the Hugging Face ecosystem is built on it. TensorFlow / Keras is still common in existing production systems and on mobile. Learn one well; switching later is easy.</i>
 
 **3. PyTorch**<br>
 &emsp;&emsp;&emsp;📕 [PyTorch official tutorials](https://pytorch.org/tutorials/) 🆕<br>
@@ -478,7 +475,7 @@ APIs <br>
 &emsp;&emsp;&emsp;🎥 [End-to-End ML Project with Docker, GitHub Actions and Deployment](https://www.youtube.com/watch?v=MJ1vWb1rGwM)<br>
 &emsp;&emsp;&emsp;💻 [12 free Data Science projects to practise Python and pandas (solve interactively online)](https://www.datawars.io/articles/12-free-data-science-projects-to-practice-python-and-pandas)<br>
 
-> 🆕 **A portfolio that gets interviews in 2026:** 2–3 projects on *your own* question and data (not Titanic), each with a clear README, a live demo (Streamlit / Gradio on Hugging Face Spaces) and a short write-up of what you found and what you'd do next. Every topic on the [interactive roadmap](https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html) suggests a small project to build.
+> 🆕 **A portfolio that gets interviews in 2027:** 2–3 projects on *your own* question and data (not Titanic), each with a clear README, a live demo (Streamlit / Gradio on Hugging Face Spaces) and a short write-up of what you found and what you'd do next. Every topic on the [interactive roadmap](https://htmlpreview.github.io/?https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/blob/roadmap-2026/docs/index.html) suggests a small project to build.
 
 ***
 <h3>📌 Common Tools ⤵️</h3><br>
@@ -610,7 +607,7 @@ Books (📕 [The Data Analysis Workshop](https://drive.google.com/file/d/1BjKsff
 [Alex The Analyst - YouTube 📺](https://www.youtube.com/@AlexTheAnalyst/playlists)<br>
 [FWD - (the 3 levels)](https://egfwd.com/)<br>
 [Arabic - ITI - BI Development Track](https://github.com/Moataz-Elmesmary/ITI-Business-Intelligence-Development)<br>
-*Note: good knowledge & projects in just [Excel](https://www.coursera.org/learn/excel-basics-data-analysis-ibm), SQL & Power BI / Tableau can bring you great opportunities. In 2026 also learn basic Python, A/B testing, and how to use AI assistants to speed up your analysis.*<br>
+*Note: good knowledge & projects in just [Excel](https://www.coursera.org/learn/excel-basics-data-analysis-ibm), SQL & Power BI / Tableau can bring you great opportunities. In 2027 also learn basic Python, A/B testing, and how to use AI assistants to speed up your analysis.*<br>
 &emsp;&emsp;- <img src="https://raw.githubusercontent.com/mrankitgupta/66DaysOfData/60139fb461ef56a19afd68ea4094f6069f27ce49/icons8-microsoft-excel%20(1).svg" alt="excel" width="25" height="25"/> Excel, more resources: ([Arabic 1 📹](https://www.youtube.com/watch?v=9Z5MPeyuLhg) - [Arabic 2 📹](https://www.youtube.com/watch?v=uRs8_EJqTFo&list=PLXlHqMRg9lAYiiutr-Ou0J1uU20T-5a4-) - [Books :page_facing_up: and cheat sheets for revision](https://drive.google.com/drive/folders/1CAUKDb5jv1pMez1WO74ogkpX44UMW_ky))<br>
 
 <p align="center"><img src="https://i.imgur.com/dBaSKWF.gif" height="20" width="100%"></p>

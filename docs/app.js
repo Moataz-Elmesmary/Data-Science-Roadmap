@@ -8,7 +8,7 @@
   const S = {
     en: {
       skip: "Skip to the roadmap", name: "Moataz Elmesmary", navJourney: "Roadmap", navLib: "Resources", lang: "عربي", langAria: "التبديل إلى العربية",
-      h1a: "Data Science", h1b: "Roadmap 2026",
+      h1a: "Data Science", h1b: "Roadmap 2027",
       lede: "From zero to your first data job. Six career routes and the best free resources in English and Arabic.",
       start: "Start the journey", cont: "Continue: {t}", quizCta: "Help me choose a route", by: "Curated by",
       wk: n => n + (n === 1 ? " week" : " weeks"), mo: n => `about ${n} months`, ph: ["", "Foundations", "Core", "Advanced"], stop: "Stop {i} of {n}",
@@ -16,7 +16,7 @@
       prog: "<b>{d}</b> of {n} finished", hours: "Hours a week", finish: "Finish around <b>{m}</b>", allDone: "Route complete", reset: "Reset progress", sure: "Reset everything?",
       toast: "{t} finished", undo: "Undo", tRoute: "You finished the whole route",
       libT: "Every resource, one place", libL: "{r} resources across {t} topics, plus projects, competitions, interview prep and CV help.", search: "Search", ph_q: "Search: Spark, DAX, interview…",
-      fAr: "Arabic", fFree: "Free only", fNew: "New in 2026", topic: "Topic", kit: "Career kit", none: "Nothing matches. Remove a filter or try another word.",
+      fAr: "Arabic", fFree: "Free only", fNew: "New in 2027", topic: "Topic", kit: "Career kit", none: "Nothing matches. Remove a filter or try another word.",
       paid: "Paid", fresh: "New", ar: "Arabic", aBy: "The person behind this roadmap",
       aTxt: "The roadmap is free and open source under the MIT licence. If it helped you, star it so it reaches someone else who is just starting.",
       star: "Star on GitHub", video: "Roadmap video", suggest: "Suggest a resource", close: "Close",
@@ -29,7 +29,7 @@
     },
     ar: {
       skip: "انتقل للخارطة", name: "معتز المسماري", navJourney: "الخارطة", navLib: "المصادر", lang: "English", langAria: "Switch to English",
-      h1a: "خارطة طريق", h1b: "علم البيانات 2026",
+      h1a: "خارطة طريق", h1b: "علم البيانات 2027",
       lede: "من الصفر لحد أول شغلانة في الداتا. ستة مسارات وظيفية، وأحسن المصادر المجانية بالعربي والإنجليزي.",
       start: "ابدأ الرحلة", cont: "كمّل: {t}", quizCta: "ساعدني أختار مسار", by: "إعداد",
       wk: n => n === 1 ? "أسبوع واحد" : n === 2 ? "أسبوعين" : n <= 10 ? n + " أسابيع" : n + " أسبوع", mo: n => `حوالي ${n} ${n <= 10 ? "شهور" : "شهر"}`, ph: ["", "الأساسيات", "المتوسط", "المتقدم"], stop: "المحطة {i} من {n}",
@@ -37,7 +37,7 @@
       prog: "خلصت <b>{d}</b> من {n}", hours: "ساعات في الأسبوع", finish: "هتخلص تقريبًا في <b>{m}</b>", allDone: "خلصت المسار", reset: "امسح التقدم", sure: "تمسح كل حاجة؟",
       toast: "خلصت {t}", undo: "تراجع", tRoute: "خلصت المسار كله",
       libT: "كل المصادر في مكان واحد", libL: "{r} مصدر في {t} موضوع، ومعاهم مشاريع ومسابقات وتحضير للانترفيو والسي في.", search: "ابحث", ph_q: "ابحث: Spark، DAX، انترفيو…",
-      fAr: "عربي", fFree: "المجاني بس", fNew: "جديد في 2026", topic: "الموضوع", kit: "عدّة الشغل", none: "مفيش نتايج. شيل فلتر أو جرّب كلمة تانية.",
+      fAr: "عربي", fFree: "المجاني بس", fNew: "جديد في 2027", topic: "الموضوع", kit: "عدّة الشغل", none: "مفيش نتايج. شيل فلتر أو جرّب كلمة تانية.",
       paid: "مدفوع", fresh: "جديد", ar: "عربي", aBy: "صاحب الخارطة",
       aTxt: "الخارطة مجانية ومفتوحة المصدر برخصة MIT. لو فادتك، اعملها Star عشان توصل لحد تاني لسه بيبدأ.",
       star: "Star على GitHub", video: "فيديو شرح الخارطة", suggest: "اقترح مصدر", close: "إغلاق",
@@ -51,7 +51,7 @@
   };
   // points each quiz answer gives to a route
   const PTS = [
-    [{ da: 3, bi: 2.5 }, { de: 3, bi: 1 }, { ds: 3, mle: 2 }, { aie: 3, mle: 2 }],
+    [{ da: 3, bi: 2.5 }, { de: 3, bi: 1 }, { ds: 3, mle: 2.2 }, { aie: 3, mle: 2 }],
     [{ da: 1.5, bi: 2 }, { ds: 1, da: 1, bi: .5, de: .5 }, { de: 1.5, mle: 1.5, aie: 1.5, ds: .5 }],
     [{ da: 1.5, bi: 1, de: .5 }, { ds: 1, mle: 1, aie: 1, de: .5 }]
   ];
@@ -140,7 +140,7 @@
     SPACE.mirror(ar());
     SPACE.setRoute(track().route.map(id => ({ id, n: D.topics.indexOf(T[id]), phase: T[id].phase, done: done.has(id) })), cur);
     $("#labels").innerHTML = track().route.map((id, i) => `<button type="button" tabindex="-1" data-i="${i}">${esc(nm(T[id]))}</button>`).join("");
-    layout();
+    wide = null; layout();
   }
   function setTrack(id, i) {
     clearTimeout(auto);
@@ -244,7 +244,7 @@
 
   /* ---------- the scene follows the page ---------- */
   const journey = $("#journey"), about = $("#about"), stage = $("#stage"), topBar = $("#top");
-  let spots = [];
+  let spots = [], wide = null; // wide: label widths, measured once per route so drawing never forces a layout
   function layout() {
     if (!window.SPACE) return;
     const vw = innerWidth, vh = innerHeight, r = stage.getBoundingClientRect(), small = vw <= 1000, x = v => ar() ? 1 - v : v;
@@ -262,13 +262,14 @@
     if (window.SPACE) SPACE.view({ hero: Math.max(0, Math.min(1, 1 - j.top / vh)), end: j.bottom <= 0, on: j.bottom > 0 || a.top < vh });
   }
   addEventListener("scroll", scroll, { passive: true });
-  addEventListener("resize", layout);
+  addEventListener("resize", () => { wide = null; layout(); });
   function labels(ps, k) {
     spots = ps;
     const bs = $("#labels").children, r = stage.getBoundingClientRect(), used = [];
+    if (!wide) wide = [...bs].map(b => b.offsetWidth / 2);
     ps.forEach((p, i) => {
       const b = bs[i]; if (!b) return;
-      const y = p.y + p.r + 8, w = b.offsetWidth / 2, x = p.x - w;
+      const y = p.y + p.r + 8, w = wide[i], x = p.x - w;
       let show = k > .9 && p.ok && i > cur && i <= cur + 4 && p.d < 24 && x > r.left - 6 && x + 2 * w < r.right + 20 && y > r.top && y < r.bottom - 26;
       if (show && ps[cur] && Math.hypot(ps[cur].x - p.x, ps[cur].y - y - 12) < ps[cur].r) show = false;
       if (show && used.some(u => Math.abs(u[0] - p.x) < w + u[2] + 6 && Math.abs(u[1] - y) < 34)) show = false;
@@ -277,6 +278,7 @@
       if (show) b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     });
   }
+  if (document.fonts) document.fonts.ready.then(() => { wide = null; });
   const hitPlanet = (x, y) => { let best = -1; spots.forEach((p, i) => { if (p.ok && Math.hypot(p.x - x, p.y - y) < Math.max(p.r, 24) && (best < 0 || p.d < spots[best].d)) best = i; }); return best; };
   let down = null;
   stage.addEventListener("pointerdown", e => { down = [e.clientX, e.clientY]; });

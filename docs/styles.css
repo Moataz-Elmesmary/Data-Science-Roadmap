@@ -9,6 +9,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:var(--top)}
 #journey{scroll-margin-top:calc(var(--top)*-1)}
+html body{opacity:1;animation:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--fd);line-height:1.1;margin:0;text-wrap:balance}
 :root[lang=ar] :is(h1,h2,h3,h4){line-height:1.32}

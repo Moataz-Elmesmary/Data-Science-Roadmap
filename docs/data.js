@@ -1,13 +1,12 @@
 /*
-  Data Science Roadmap 2026: single source of data for the interactive site.
+  Data Science Roadmap 2027: single source of data for the interactive site.
 
   How to add a resource: find the topic below and add a line to its `res` list:
     [kind, "Title", "https://url", "flags"]
   kind:  v = video / playlist · c = course · b = book · a = article / docs · x = practice · t = tool
-  flags (space separated, optional):  ar = Arabic · p = paid (or paid after a trial) · n = new in 2026
+  flags (space separated, optional):  ar = Arabic · p = paid (or paid after a trial) · n = new in 2027
 */
 window.ROADMAP = {
-  updated: "December 2026",
   phases: [
     { id: 1, en: "Foundations", ar: "الأساسيات" },
     { id: 2, en: "Core ML", ar: "تعلّم الآلة" },
