@@ -223,8 +223,8 @@ window.ROADMAP = {
 
     { id: "bi", phase: 1, weeks: 3,
       en: "Dashboards: Power BI & Tableau", ar: "الداشبوردات: Power BI و Tableau",
-      den: "Power BI or Tableau is in nearly every Egyptian analyst post: data modelling, DAX basics, Power Query, interactive dashboards, and telling a story with them.",
-      dar: "نمذجة البيانات للـ BI، أساسيات DAX، داشبوردات تفاعلية وإزاي تحكي بيها قصة.",
+      den: "Pick one tool, Power BI or Tableau, and go deep: data modelling, DAX basics, Power Query, interactive dashboards, and telling a story with them. Analyst posts usually accept either.",
+      dar: "اختار أداة واحدة، Power BI أو Tableau، واتقنها: نمذجة البيانات، أساسيات DAX و Power Query، داشبوردات تفاعلية وإزاي تحكي بيها قصة. إعلانات التحليل غالبًا بتقبل أي واحدة فيهم.",
       ben: "Publish one interactive dashboard and write the three decisions it supports.",
       bar: "انشر داشبورد تفاعلي واكتب ٣ قرارات بيساعد فيهم.",
       res: [
@@ -372,8 +372,8 @@ window.ROADMAP = {
 
     { id: "bidev", phase: 2, weeks: 5,
       en: "BI development: DAX, models & SSIS/SSAS", ar: "تطوير الـ BI: DAX والموديلز و SSIS/SSAS",
-      den: "What BI Developer posts in Egypt ask for: T-SQL on SQL Server, star-schema semantic models, advanced DAX, Power Query (M), SSIS for ETL, SSAS Tabular, SSRS reports, row-level security, and Microsoft Fabric. PL-300 is the certificate employers mention.",
-      dar: "اللي إعلانات BI Developer في مصر بتطلبه: T-SQL على SQL Server، Semantic Models بـ Star Schema، DAX متقدم، Power Query (M)، SSIS للـ ETL، SSAS Tabular، تقارير SSRS، Row-Level Security، و Microsoft Fabric. وشهادة PL-300 هي اللي الشركات بتذكرها.",
+      den: "The Microsoft BI stack end to end: T-SQL on SQL Server, star-schema semantic models, advanced DAX, Power Query (M), SSIS for ETL, SSAS Tabular, SSRS reports, row-level security, and Microsoft Fabric. Some companies run IBM Cognos or Oracle instead, so check the post before you go deep.",
+      dar: "شغل الـ BI على أدوات Microsoft من الأول للآخر: T-SQL على SQL Server، Semantic Models بـ Star Schema، DAX متقدم، Power Query (M)، SSIS للـ ETL، SSAS Tabular، تقارير SSRS، Row-Level Security، و Microsoft Fabric. فيه شركات شغالة على IBM Cognos أو Oracle بدلها، فاقرا الإعلان قبل ما تتعمق.",
       ben: "An end-to-end BI project: SSIS loads a SQL Server warehouse, a Tabular model on top, and a Power BI report with row-level security.",
       bar: "مشروع BI كامل: SSIS يحمّل Data Warehouse على SQL Server، وفوقه Tabular Model، وتقرير Power BI بـ Row-Level Security.",
       res: [
@@ -394,8 +394,8 @@ window.ROADMAP = {
 
     { id: "cloud", phase: 2, weeks: 4,
       en: "Cloud for data: Azure, AWS & GCP", ar: "الكلاود للداتا: Azure و AWS و GCP",
-      den: "Storage, compute, managed warehouses and pipelines in the cloud. In Egypt, Azure leads (Data Factory, Data Lake, Databricks, Fabric); Gulf and remote roles also ask for AWS and GCP. Learn one deeply and certify.",
-      dar: "التخزين والحوسبة والـ Warehouses والـ Pipelines على الكلاود. في مصر Azure هو الأشهر (Data Factory و Data Lake و Databricks و Fabric)، ووظايف الخليج والريموت بتطلب AWS و GCP كمان. اتقن واحد واخد شهادته.",
+      den: "Storage, compute, managed warehouses and pipelines in the cloud. Azure, AWS or Google Cloud: companies differ, and many posts accept any of the three. Learn one deeply; the ideas carry over.",
+      dar: "التخزين والحوسبة والـ Warehouses والـ Pipelines على الكلاود. Azure أو AWS أو Google Cloud: الشركات بتختلف، وإعلانات كتير بتقبل أي واحد من التلاتة. اتقن واحد، والأفكار بتتنقل معاك للباقي.",
       ben: "Move your local pipeline to the cloud: files in a data lake, a scheduled copy job, and a warehouse table.",
       bar: "انقل الـ Pipeline بتاعتك للكلاود: ملفات في Data Lake، و Copy Job مجدول، وجدول في Warehouse.",
       res: [
@@ -412,8 +412,8 @@ window.ROADMAP = {
 
     { id: "spark", phase: 2, weeks: 5,
       en: "Spark, Databricks & the lakehouse", ar: "Spark و Databricks والـ Lakehouse",
-      den: "Distributed processing with PySpark and Spark SQL, Databricks notebooks and jobs, Delta Lake and Iceberg tables, and cloud warehouses like Snowflake. Spark and Databricks are in most Egyptian data engineering posts.",
-      dar: "المعالجة الموزعة بـ PySpark و Spark SQL، و Databricks Notebooks و Jobs، وجداول Delta Lake و Iceberg، و Warehouses زي Snowflake. Spark و Databricks موجودين في أغلب إعلانات Data Engineering في مصر.",
+      den: "Distributed processing with PySpark and Spark SQL, Databricks notebooks and jobs, Delta Lake and Iceberg tables, and cloud warehouses like Snowflake.",
+      dar: "المعالجة الموزعة بـ PySpark و Spark SQL، و Databricks Notebooks و Jobs، وجداول Delta Lake و Iceberg، و Warehouses زي Snowflake.",
       ben: "Process a few GB of open data with PySpark on Databricks Free Edition into bronze, silver and gold Delta tables.",
       bar: "عالج كام جيجا داتا مفتوحة بـ PySpark على Databricks Free Edition لجداول Delta: Bronze و Silver و Gold.",
       res: [
@@ -637,70 +637,6 @@ window.ROADMAP = {
         ["c", "Deep Learning for Visual Computing (IIT Kharagpur)", "https://nptel.ac.in/courses/108105103", ""],
         ["v", "SYDE 522: Machine Intelligence (Waterloo)", "https://www.youtube.com/playlist?list=PL4upCU5bnihwCX93Gv6AQnKmVMwx4AZoT", ""]
       ] }
-  ],
-
-  /* What Egyptian job posts actually ask for: a snapshot of public listings
-     (Wuzzuf, Glassdoor, Bayt, Indeed, FoundIt), December 2026. Refresh it every few months. */
-  // skills named in the job posts: [name, group, topic to learn it from, roles that must have it, roles where it is a plus]
-  skillGroups: { base: ["Core", "الأساس"], bi: ["BI & reporting", "الـ BI والتقارير"], eng: ["Data engineering", "هندسة البيانات"], ml: ["Statistics & ML", "الإحصاء وتعلّم الآلة"], ai: ["AI engineering", "هندسة الـ AI"] },
-  skills: [
-    ["SQL", "base", "sql", "da bi de ds", ""],
-    ["Python", "base", "python", "de ds aie", "da"],
-    ["Data modelling", "base", "dwh", "bi de", "da"],
-    ["Docker", "base", "linux", "", "de ds"],
-    ["Advanced Excel", "bi", "excel", "da", ""],
-    ["Power BI / Tableau", "bi", "bi", "da bi", ""],
-    ["DAX", "bi", "bidev", "bi", "da"],
-    ["Power Query (M)", "bi", "bidev", "da", "bi"],
-    ["Looker Studio", "bi", "bi", "", "da"],
-    ["SSIS", "bi", "bidev", "", "bi"],
-    ["SSAS Tabular", "bi", "bidev", "", "bi"],
-    ["PL-300", "bi", "bidev", "", "bi"],
-    ["Azure Data Factory", "eng", "cloud", "de", "bi"],
-    ["Spark / Databricks", "eng", "spark", "de", ""],
-    ["Microsoft Fabric", "eng", "bidev", "", "bi de"],
-    ["Airflow", "eng", "pipelines", "", "de"],
-    ["dbt", "eng", "pipelines", "", "de"],
-    ["Kafka", "eng", "streaming", "", "de"],
-    ["Snowflake", "eng", "spark", "", "de"],
-    ["Statistics", "ml", "stats", "ds", "da"],
-    ["ML fundamentals", "ml", "ml", "ds", ""],
-    ["A/B testing", "ml", "experiments", "", "ds"],
-    ["Model deployment", "ml", "deploy", "", "ds"],
-    ["Cloud ML", "ml", "cloud", "", "ds aie"],
-    ["PyTorch", "ml", "frameworks", "", "aie"],
-    ["MLOps", "ml", "mlops", "", "aie"],
-    ["LLM apps: RAG & tools", "ai", "aieng", "aie", "ds"],
-    ["Embeddings & vector search", "ai", "aieng", "aie", ""],
-    ["Agents", "ai", "aieng", "", "aie"],
-    ["LLM evaluation", "ai", "aieng", "", "aie"]
-  ],
-  market: [
-    { role: "Data Analyst", ar: "محلل بيانات",
-      must: ["SQL", "Advanced Excel + Power Query", "Power BI or Tableau"],
-      plus: ["DAX & data modelling", "Python (pandas)", "Looker Studio", "Statistics"],
-      en: "SQL, Excel and one BI tool appear in almost every post. Python is usually a plus, sometimes required.",
-      arn: "SQL و Excel وأداة BI واحدة موجودين تقريبًا في كل إعلان. بايثون غالبًا ميزة إضافية، وأحيانًا مطلوبة." },
-    { role: "BI Developer", ar: "مطوّر BI",
-      must: ["SQL Server / T-SQL", "Power BI + DAX", "Data modelling"],
-      plus: ["SSIS", "SSAS Tabular", "Power Query (M)", "Azure Data Factory", "Microsoft Fabric", "PL-300"],
-      en: "DAX is close to universal. SSIS and SSAS show up often; Fabric is the new requirement to watch.",
-      arn: "DAX مطلوب تقريبًا في كل حتة. SSIS و SSAS بيظهروا كتير، و Fabric هو الطلب الجديد اللي لازم تتابعه." },
-    { role: "Data Engineer", ar: "مهندس بيانات",
-      must: ["SQL & data modelling", "Python / PySpark", "Azure Data Factory", "Databricks / Spark"],
-      plus: ["Airflow", "Kafka", "Docker", "dbt", "Snowflake", "Azure / Fabric certificate"],
-      en: "Azure is the most common cloud in Egyptian posts. Many roles ask for 2+ years, so people often enter through BI or analytics.",
-      arn: "Azure هو الكلاود الأشهر في إعلانات مصر. وظايف كتير بتطلب سنتين خبرة أو أكتر، فناس كتير بتدخل من باب الـ BI أو التحليل." },
-    { role: "Data Scientist", ar: "عالم بيانات",
-      must: ["Statistics & ML fundamentals", "Python", "SQL"],
-      plus: ["Deployment (FastAPI, Docker)", "A/B testing", "Cloud ML", "LLM experience"],
-      en: "Fundamentals still decide interviews, but more posts now expect you to ship models, not only notebooks.",
-      arn: "الأساسيات لسه هي اللي بتحسم الانترفيو، بس إعلانات أكتر بقت متوقعة إنك تنشر الموديل مش بس Notebook." },
-    { role: "AI / ML Engineer", ar: "مهندس AI / ML",
-      must: ["Python", "LLM apps: RAG & tool calling", "Embeddings & vector search"],
-      plus: ["Agents & orchestration", "LLM evaluation & guardrails", "MLOps", "PyTorch", "Cloud"],
-      en: "The fastest-growing title. Banks and enterprises are also hiring MLOps leads to run models in production.",
-      arn: "أسرع مسمى بيكبر. والبنوك والشركات الكبيرة بتوظف MLOps Leads عشان يشغّلوا الموديلات في الإنتاج." }
   ],
 
   /* Career kit: everything around the learning itself */
