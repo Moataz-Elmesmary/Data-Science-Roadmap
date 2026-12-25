@@ -1,24 +1,20 @@
-/* Page logic: routes, progress, job posts and library. Content lives in data.js, job posts in market.js, the 3D scene in space.js. No build step. */
+/* Page logic: routes, progress, and library. Content lives in data.js, the 3D scene in space.js. No build step. */
 {
-  const D = window.ROADMAP, M = window.MARKET;
+  const D = window.ROADMAP;
   const T = Object.fromEntries(D.topics.map(t => [t.id, t]));
   const $ = s => document.querySelector(s);
   const KIND = { v: ["Video", "فيديو"], c: ["Course", "كورس"], b: ["Book", "كتاب"], a: ["Article", "مقال"], x: ["Practice", "تمرين"], t: ["Tool", "أداة"] };
 
   const S = {
     en: {
-      skip: "Skip to the roadmap", name: "Moataz Elmesmary", navJourney: "Roadmap", navCheck: "Job posts", navLib: "Resources", lang: "عربي", langAria: "التبديل إلى العربية",
+      skip: "Skip to the roadmap", name: "Moataz Elmesmary", navJourney: "Roadmap", navLib: "Resources", lang: "عربي", langAria: "التبديل إلى العربية",
       h1a: "Data Science", h1b: "Roadmap 2026",
-      lede: "From zero to your first data job. Six career routes, the best free resources in English and Arabic, and real job posts for work in Egypt, company by company.",
+      lede: "From zero to your first data job. Six career routes and the best free resources in English and Arabic.",
       start: "Start the journey", cont: "Continue: {t}", quizCta: "Help me choose a route", by: "Curated by",
       wk: n => n + (n === 1 ? " week" : " weeks"), mo: n => `about ${n} months`, ph: ["", "Foundations", "Core", "Advanced"], stop: "Stop {i} of {n}",
       first: "Start with this", build: "Project", more: "Other resources ({n})", mark: "I finished this", marked: "Finished. Undo", prev: "Previous stop", next: "Next stop",
       prog: "<b>{d}</b> of {n} finished", hours: "Hours a week", finish: "Finish around <b>{m}</b>", allDone: "Route complete", reset: "Reset progress", sure: "Reset everything?",
       toast: "{t} finished", undo: "Undo", tRoute: "You finished the whole route",
-      checkT: "Every company asks for something different", checkL: "These are {p} real job posts from {c} companies hiring in Egypt, read in full from their own hiring pages and dated {a} to {b}. Tick what you know and see where you stand with each one.",
-      named: "What the posts name", namedL: "{n} posts from {c} companies. The number is how many companies name each tool, whether required, a plus or one option of several.", of: "{k} of {n}", cos: (k, n) => `${k} of ${n} companies`, fewer: "Named by fewer companies", names: "You know {k} of the {n} tools it names", noTools: "Names no specific tool", yrs: "{y} years", noYrs: "Years not stated",
-      remote: "Remote", rec: "Recruiter", anon: "Company not named", open: "Open the post", all: "Show all {n} posts", less: "Show fewer", go: "Open this route",
-      limit: "What this sample is not: LinkedIn, Wuzzuf and Bayt block automated reading, so their posts are missing, along with most banks and telecoms. Senior roles are over-represented. Use it to see the range, then read the posts for the company you want.",
       libT: "Every resource, one place", libL: "{r} resources across {t} topics, plus projects, competitions, interview prep and CV help.", search: "Search", ph_q: "Search: Spark, DAX, interview…",
       fAr: "Arabic", fFree: "Free only", fNew: "New in 2026", topic: "Topic", kit: "Career kit", none: "Nothing matches. Remove a filter or try another word.",
       paid: "Paid", fresh: "New", ar: "Arabic", aBy: "The person behind this roadmap",
@@ -32,18 +28,14 @@
       fit: "Your best fit: {t}", second: "Close second: {t}", take: "Take this route", again: "Start over"
     },
     ar: {
-      skip: "انتقل للخارطة", name: "معتز المسماري", navJourney: "الخارطة", navCheck: "إعلانات الشغل", navLib: "المصادر", lang: "English", langAria: "Switch to English",
+      skip: "انتقل للخارطة", name: "معتز المسماري", navJourney: "الخارطة", navLib: "المصادر", lang: "English", langAria: "Switch to English",
       h1a: "خارطة طريق", h1b: "علم البيانات 2026",
-      lede: "من الصفر لحد أول شغلانة في الداتا. ستة مسارات وظيفية، وأحسن المصادر المجانية بالعربي والإنجليزي، وإعلانات شغل حقيقية في مصر، شركة شركة.",
+      lede: "من الصفر لحد أول شغلانة في الداتا. ستة مسارات وظيفية، وأحسن المصادر المجانية بالعربي والإنجليزي.",
       start: "ابدأ الرحلة", cont: "كمّل: {t}", quizCta: "ساعدني أختار مسار", by: "إعداد",
       wk: n => n === 1 ? "أسبوع واحد" : n === 2 ? "أسبوعين" : n <= 10 ? n + " أسابيع" : n + " أسبوع", mo: n => `حوالي ${n} ${n <= 10 ? "شهور" : "شهر"}`, ph: ["", "الأساسيات", "المتوسط", "المتقدم"], stop: "المحطة {i} من {n}",
       first: "ابدأ بده", build: "المشروع", more: "مصادر تانية ({n})", mark: "خلصت المحطة دي", marked: "خلصتها. تراجع", prev: "المحطة السابقة", next: "المحطة التالية",
       prog: "خلصت <b>{d}</b> من {n}", hours: "ساعات في الأسبوع", finish: "هتخلص تقريبًا في <b>{m}</b>", allDone: "خلصت المسار", reset: "امسح التقدم", sure: "تمسح كل حاجة؟",
       toast: "خلصت {t}", undo: "تراجع", tRoute: "خلصت المسار كله",
-      checkT: "كل شركة بتطلب حاجة مختلفة", checkL: "دول {p} إعلان شغل حقيقي من {c} شركة بتوظف في مصر، مقريين بالكامل من صفحات التوظيف بتاعتهم، بتاريخ {a} لحد {b}. علّم على اللي بتعرفه وشوف موقفك مع كل شركة.",
-      named: "الإعلانات ذاكرة إيه", namedL: "{n} إعلان من {c} شركة. الرقم هو عدد الشركات اللي ذكرت الأداة، سواء مطلوبة أو ميزة إضافية أو اختيار من كذا أداة.", of: "{k} من {n}", cos: (k, n) => `${k} من ${n} ${n <= 10 ? "شركات" : "شركة"}`, fewer: "ذكرتها شركات أقل", names: "بتعرف {k} من {n} أداة مذكورة", noTools: "مش ذاكر أداة بعينها", yrs: "خبرة {y} سنين", noYrs: "سنين الخبرة مش مكتوبة",
-      remote: "ريموت", rec: "شركة توظيف", anon: "شركة من غير اسم", open: "افتح الإعلان", all: "اعرض كل الـ {n} إعلان", less: "اعرض أقل", go: "افتح المسار ده",
-      limit: "حدود العينة: LinkedIn و Wuzzuf و Bayt بيمنعوا القراءة الآلية، فإعلاناتهم مش هنا، ومعاهم أغلب البنوك وشركات الاتصالات. والوظايف السينيور واخدة مساحة أكبر من حجمها. استخدمها عشان تشوف التنوع، وبعدين اقرا إعلانات الشركة اللي عايزها.",
       libT: "كل المصادر في مكان واحد", libL: "{r} مصدر في {t} موضوع، ومعاهم مشاريع ومسابقات وتحضير للانترفيو والسي في.", search: "ابحث", ph_q: "ابحث: Spark، DAX، انترفيو…",
       fAr: "عربي", fFree: "المجاني بس", fNew: "جديد في 2026", topic: "الموضوع", kit: "عدّة الشغل", none: "مفيش نتايج. شيل فلتر أو جرّب كلمة تانية.",
       paid: "مدفوع", fresh: "جديد", ar: "عربي", aBy: "صاحب الخارطة",
@@ -63,7 +55,6 @@
     [{ da: 1.5, bi: 2 }, { ds: 1, da: 1, bi: .5, de: .5 }, { de: 1.5, mle: 1.5, aie: 1.5, ds: .5 }],
     [{ da: 1.5, bi: 1, de: .5 }, { ds: 1, mle: 1, aie: 1, de: .5 }]
   ];
-  const ROLES = [["da", "da"], ["bi", "bi"], ["de", "de"], ["ds", "ds"], ["ai", "aie"]];   // role in market.js -> route in data.js
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem("dsr26." + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -74,7 +65,6 @@
   let trackId = store.get("track", "ds");
   if (!D.tracks.some(t => t.id === trackId)) trackId = "ds";
   const done = new Set(store.get("done", []).filter(id => T[id]));
-  const known = new Set(store.get("skills", []));
   let hours = store.get("hours", 10);
   let cur = 0, libId = "python";
   const filt = { q: "", ar: false, free: false, fresh: false };
@@ -157,7 +147,6 @@
     const change = id !== trackId; trackId = id; store.set("track", id);
     cur = i == null ? firstOpen() : i;
     routes(); rail(); panel(true); library();
-    if (change) { role = roleOf(id); allPosts = false; market(); }
     const on = $("#routes [aria-pressed=true]"), box = $("#routes");
     box.scrollTo({ left: box.scrollLeft + on.getBoundingClientRect().left - box.getBoundingClientRect().left - 20 });
     if (change) sendRoute(); else if (window.SPACE) SPACE.go(cur);
@@ -167,53 +156,12 @@
     store.set("done", [...done]);
     const i = track().route.indexOf(id);
     if (window.SPACE && i >= 0) SPACE.setDone(i, v, v);
-    rail(); panel(false); market(); library();
+    rail(); panel(false); library();
   }
   function toast(msg, undo) {
     const t = $("#toast"); t.textContent = msg;
     if (undo) { const b = document.createElement("button"); b.type = "button"; b.textContent = tr("undo"); b.onclick = () => { t.classList.remove("show"); undo(); }; t.append(b); }
     t.classList.add("show"); clearTimeout(toast.k); toast.k = setTimeout(() => t.classList.remove("show"), 6000);
-  }
-
-  /* ---------- job posts ---------- */
-  // finishing a topic counts as knowing its tools
-  const knows = i => { const [n, t] = M.tools[i]; return known.has(n) || (done.has(t) && !known.has("-" + n)); };
-  const roleOf = id => id === "mle" ? "ai" : (ROLES.find(r => r[1] === id) || ROLES[2])[0];
-  let role = roleOf(trackId), allPosts = false;
-  const companies = ps => new Set(ps.map(p => p.c)).size;
-  const when = d => new Intl.DateTimeFormat(ar() ? "ar-EG-u-nu-latn" : "en-GB", { month: "long", year: "numeric" }).format(new Date(d + "T12:00"));
-  function counts(ps) {
-    const by = new Map();
-    ps.forEach(p => p.k.forEach(i => by.set(i, (by.get(i) || new Set()).add(p.c))));
-    return [...by].map(([i, c]) => [i, c.size]).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-  }
-  function noteOf(r) {
-    const ps = M.posts.filter(p => p.r === r), n = companies(ps), cs = new Map(counts(ps).map(([i, k]) => [M.tools[i][0], k]));
-    return M.notes[r][lang].replace(/\{(.+?)\}/g, (_, k) => k === "n" ? n : S[lang].cos(cs.get(k) || 0, n));
-  }
-  function market() {
-    const ds = M.posts.map(p => p.d).sort();
-    $("#checkL").textContent = tr("checkL", { p: M.posts.length, c: companies(M.posts), a: when(ds[0]), b: when(ds[ds.length - 1]) });
-    $("#jobs").innerHTML = ROLES.map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="${r === role}">${esc(r === "ai" ? "AI / ML" : nm(track(t)))}</button>`).join("");
-    skills(); roles();
-  }
-  function skills() {
-    const ps = M.posts.filter(p => p.r === role), n = companies(ps), cs = counts(ps);
-    const row = ([i, k], small) => `<label class="${small ? "one" : "tool"}"${small ? "" : ` style="--w:${k / n * 100}%"`}><input type="checkbox" data-s="${i}"${knows(i) ? " checked" : ""}><span><bdi>${esc(M.tools[i][0])}</bdi><b>${small ? k : esc(tr("of", { k, n }))}</b></span></label>`;
-    const min = Math.max(2, Math.ceil(n * .3)), few = cs.filter(c => c[1] < min);   // widely named tools get a bar, the rest a small tag
-    $("#skills").innerHTML = `<h3>${esc(tr("named"))}</h3><p>${esc(tr("namedL", { n: ps.length, c: n }))}</p>${cs.filter(c => c[1] >= min).map(c => row(c)).join("")}${few.length ? `<h4>${esc(tr("fewer"))}</h4><div class="ones">${few.map(c => row(c, true)).join("")}</div>` : ""}`;
-  }
-  function roles() {
-    const ps = M.posts.filter(p => p.r === role).map(p => ({ p, y: p.k.filter(knows).length }));
-    if (ps.some(x => x.y)) ps.sort((a, b) => b.y / (b.p.k.length || 1) - a.y / (a.p.k.length || 1));
-    const card = ({ p, y }) => `<li><div class="ro"><h3><bdi>${esc(p.c || tr("anon"))}</bdi></h3><span>${esc(when(p.d))}</span></div>
-      <p class="ti"><bdi>${esc(p.t)}</bdi></p>
-      <p class="me">${[p.y ? tr("yrs", { y: `\u2066${p.y}\u2069` }) : tr("noYrs"), p.remote && tr("remote"), p.rec && tr("rec")].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</p>
-      <div class="ks">${[...p.k].sort((a, b) => knows(b) - knows(a)).map(i => `<bdi${knows(i) ? ' class="y"' : ""}>${esc(M.tools[i][0])}</bdi>`).join("")}</div>
-      <div class="fo"><b>${esc(p.k.length ? tr("names", { k: y, n: p.k.length }) : tr("noTools"))}</b><a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(tr("open"))}</a></div></li>`;
-    $("#note").textContent = noteOf(role);
-    $("#roles").innerHTML = (allPosts ? ps : ps.slice(0, 5)).map(card).join("");
-    $("#morePosts").hidden = ps.length <= 5; $("#morePosts").textContent = tr(allPosts ? "less" : "all", { n: ps.length });
   }
 
   /* ---------- library ---------- */
@@ -242,7 +190,7 @@
     else {
       const sc = {}; ans.forEach((a, k) => { for (const t in PTS[k][a]) sc[t] = (sc[t] || 0) + PTS[k][a][t]; });
       const [a, b] = Object.keys(sc).sort((x, y) => sc[y] - sc[x]).map(track);
-      box.innerHTML = `${head}<h2 id="qzT">${esc(tr("fit", { t: nm(a) }))}</h2><p>${esc(noteOf(roleOf(a.id)))}</p><p>${esc(tr("second", { t: nm(b) }))}</p><div class="ctas"><button type="button" class="btn main" data-take="${a.id}">${esc(tr("take"))}</button><button type="button" class="btn" data-again>${esc(tr("again"))}</button></div>`;
+      box.innerHTML = `${head}<h2 id="qzT">${esc(tr("fit", { t: nm(a) }))}</h2><p>${esc(a.route.map(id => nm(T[id])).join(ar() ? "، " : ", "))}</p><p>${esc(tr("second", { t: nm(b) }))}</p><div class="ctas"><button type="button" class="btn main" data-take="${a.id}">${esc(tr("take"))}</button><button type="button" class="btn" data-again>${esc(tr("again"))}</button></div>`;
     }
     const f = box.querySelector(".opt,.btn"); if (f) f.focus();
   }
@@ -269,22 +217,13 @@
   $("#reset").onclick = e => {
     const b = e.currentTarget;
     if (!armed) { b.textContent = tr("sure"); armed = setTimeout(() => { armed = 0; b.textContent = tr("reset"); }, 3500); return; }
-    clearTimeout(armed); armed = 0; b.textContent = tr("reset"); done.clear(); store.set("done", []); cur = 0; rail(); panel(true); market(); library(); sendRoute();
+    clearTimeout(armed); armed = 0; b.textContent = tr("reset"); done.clear(); store.set("done", []); cur = 0; rail(); panel(true); library(); sendRoute();
   };
   $("#journey").addEventListener("keydown", e => {
     if (!["ArrowLeft", "ArrowRight"].includes(e.key) || e.target.closest("input,select")) return;
     e.preventDefault(); go(cur + ((e.key === "ArrowRight") !== ar() ? 1 : -1));
     const f = $("#rail [aria-current]"); if (document.activeElement.closest("#rail") || document.activeElement === document.body) f.focus({ preventScroll: true });
   });
-  $("#skills").onchange = e => {
-    const [n, t] = M.tools[+e.target.dataset.s], v = e.target.checked;
-    known.delete(n); known.delete("-" + n);
-    if (v) known.add(n); else if (done.has(t)) known.add("-" + n);
-    store.set("skills", [...known]); roles();
-  };
-  $("#jobs").onclick = e => { const b = e.target.closest("[data-r]"); if (!b) return; role = b.dataset.r; allPosts = false; market(); $(`#jobs [data-r="${role}"]`).focus({ preventScroll: true }); };
-  $("#morePosts").onclick = () => { allPosts = !allPosts; roles(); if (!allPosts) $("#note").scrollIntoView({ block: "center" }); };
-  $("#goRoute").onclick = () => { setTrack(ROLES.find(r => r[0] === role)[1]); near("#journey"); };
   const openLib = id => { libId = id; filt.q = $("#q").value = ""; library(); };
   $("#index").onclick = e => { const b = e.target.closest("[data-l]"); if (b) { openLib(b.dataset.l); $("#index [aria-current]").focus({ preventScroll: true }); if ($("#shelf").getBoundingClientRect().top < 0) near("#library .split"); } };
   $("#topicSel").onchange = e => openLib(e.target.value);
@@ -318,7 +257,7 @@
   function scroll() {
     const vh = innerHeight, j = journey.getBoundingClientRect(), a = about.getBoundingClientRect();
     topBar.classList.toggle("solid", j.top < -vh * .4 && a.top > vh * .4);
-    const at = j.top < vh / 2 && j.bottom > vh / 2 ? "#journey" : ["#check", "#library"].find(s => { const b = $(s).getBoundingClientRect(); return b.top < vh / 2 && b.bottom > vh / 2; });
+    const at = j.top < vh / 2 && j.bottom > vh / 2 ? "#journey" : ["#library"].find(s => { const b = $(s).getBoundingClientRect(); return b.top < vh / 2 && b.bottom > vh / 2; });
     document.querySelectorAll(".top nav a").forEach(l => l.classList.toggle("at", l.getAttribute("href") === at));
     if (window.SPACE) SPACE.view({ hero: Math.max(0, Math.min(1, 1 - j.top / vh)), end: j.bottom <= 0, on: j.bottom > 0 || a.top < vh });
   }
@@ -354,7 +293,7 @@
   $("#photo").addEventListener("pointermove", e => { const r = e.currentTarget.getBoundingClientRect(), s = e.currentTarget.style; s.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 26 + "deg"); s.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 26 + "deg"); });
   $("#photo").addEventListener("pointerleave", e => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg"); });
 
-  function render() { text(); routes(); rail(); panel(false); market(); library(); sendRoute(); scroll(); }
+  function render() { text(); routes(); rail(); panel(false); library(); sendRoute(); scroll(); }
   cur = firstOpen();
   render();
   const boot = () => { SPACE.labels(labels); sendRoute(); };

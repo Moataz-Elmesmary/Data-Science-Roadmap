@@ -53,8 +53,8 @@ window.ROADMAP = {
 
     { id: "linux", phase: 1, weeks: 2,
       en: "Linux, Bash & Docker", ar: "Linux و Bash و Docker",
-      den: "The command line, shell scripting, and containers. Docker appears in most data engineering and ML job posts: every pipeline and model ends up in a container.",
-      dar: "الـ Command Line والـ Shell Scripting والـ Containers. Docker موجود في أغلب إعلانات Data Engineering و ML: أي Pipeline أو موديل في الآخر بيتحط في Container.",
+      den: "The command line, shell scripting, and containers. Learn Docker early: pipelines and models usually ship in a container.",
+      dar: "الـ Command Line والـ Shell Scripting والـ Containers. اتعلم Docker بدري: الـ Pipelines والموديلات غالبًا بتتشغل في Container.",
       ben: "Run Postgres and a Jupyter server together with Docker Compose.",
       bar: "شغّل Postgres و Jupyter مع بعض بـ Docker Compose.",
       res: [
@@ -223,8 +223,8 @@ window.ROADMAP = {
 
     { id: "bi", phase: 1, weeks: 3,
       en: "Dashboards: Power BI & Tableau", ar: "الداشبوردات: Power BI و Tableau",
-      den: "Pick one tool, Power BI or Tableau, and go deep: data modelling, DAX basics, Power Query, interactive dashboards, and telling a story with them. Analyst posts usually accept either.",
-      dar: "اختار أداة واحدة، Power BI أو Tableau، واتقنها: نمذجة البيانات، أساسيات DAX و Power Query، داشبوردات تفاعلية وإزاي تحكي بيها قصة. إعلانات التحليل غالبًا بتقبل أي واحدة فيهم.",
+      den: "Pick one tool, Power BI or Tableau, and go deep: data modelling, DAX basics, Power Query, interactive dashboards, and telling a story with them.",
+      dar: "اختار أداة واحدة، Power BI أو Tableau، واتقنها: نمذجة البيانات، أساسيات DAX و Power Query، داشبوردات تفاعلية وإزاي تحكي بيها قصة.",
       ben: "Publish one interactive dashboard and write the three decisions it supports.",
       bar: "انشر داشبورد تفاعلي واكتب ٣ قرارات بيساعد فيهم.",
       res: [
@@ -372,8 +372,8 @@ window.ROADMAP = {
 
     { id: "bidev", phase: 2, weeks: 5,
       en: "BI development: DAX, models & SSIS/SSAS", ar: "تطوير الـ BI: DAX والموديلز و SSIS/SSAS",
-      den: "The Microsoft BI stack end to end: T-SQL on SQL Server, star-schema semantic models, advanced DAX, Power Query (M), SSIS for ETL, SSAS Tabular, SSRS reports, row-level security, and Microsoft Fabric. Some companies run IBM Cognos or Oracle instead, so check the post before you go deep.",
-      dar: "شغل الـ BI على أدوات Microsoft من الأول للآخر: T-SQL على SQL Server، Semantic Models بـ Star Schema، DAX متقدم، Power Query (M)، SSIS للـ ETL، SSAS Tabular، تقارير SSRS، Row-Level Security، و Microsoft Fabric. فيه شركات شغالة على IBM Cognos أو Oracle بدلها، فاقرا الإعلان قبل ما تتعمق.",
+      den: "The Microsoft BI stack end to end: T-SQL on SQL Server, star-schema semantic models, advanced DAX, Power Query (M), SSIS for ETL, SSAS Tabular, SSRS reports, row-level security, and Microsoft Fabric.",
+      dar: "شغل الـ BI على أدوات Microsoft من الأول للآخر: T-SQL على SQL Server، Semantic Models بـ Star Schema، DAX متقدم، Power Query (M)، SSIS للـ ETL، SSAS Tabular، تقارير SSRS، Row-Level Security، و Microsoft Fabric.",
       ben: "An end-to-end BI project: SSIS loads a SQL Server warehouse, a Tabular model on top, and a Power BI report with row-level security.",
       bar: "مشروع BI كامل: SSIS يحمّل Data Warehouse على SQL Server، وفوقه Tabular Model، وتقرير Power BI بـ Row-Level Security.",
       res: [
@@ -394,8 +394,8 @@ window.ROADMAP = {
 
     { id: "cloud", phase: 2, weeks: 4,
       en: "Cloud for data: Azure, AWS & GCP", ar: "الكلاود للداتا: Azure و AWS و GCP",
-      den: "Storage, compute, managed warehouses and pipelines in the cloud. Azure, AWS or Google Cloud: companies differ, and many posts accept any of the three. Learn one deeply; the ideas carry over.",
-      dar: "التخزين والحوسبة والـ Warehouses والـ Pipelines على الكلاود. Azure أو AWS أو Google Cloud: الشركات بتختلف، وإعلانات كتير بتقبل أي واحد من التلاتة. اتقن واحد، والأفكار بتتنقل معاك للباقي.",
+      den: "Storage, compute, managed warehouses and pipelines in the cloud. Pick Azure, AWS or Google Cloud and learn it deeply; the ideas carry over.",
+      dar: "التخزين والحوسبة والـ Warehouses والـ Pipelines على الكلاود. اختار Azure أو AWS أو Google Cloud واتقنه، والأفكار بتتنقل معاك للباقي.",
       ben: "Move your local pipeline to the cloud: files in a data lake, a scheduled copy job, and a warehouse table.",
       bar: "انقل الـ Pipeline بتاعتك للكلاود: ملفات في Data Lake، و Copy Job مجدول، وجدول في Warehouse.",
       res: [

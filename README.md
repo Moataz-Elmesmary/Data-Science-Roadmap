@@ -4,7 +4,7 @@
 
 <h1 align="center">Data Science Roadmap 2026 :pirate_flag:</h1>
 
-<p align="center"><b>A free, self-paced roadmap for anyone who wants to break into Data Science, Data Analysis, BI Development, Data Engineering or ML / AI Engineering. With real job posts from companies hiring in Egypt. No background needed.</b></p>
+<p align="center"><b>A free, self-paced roadmap for anyone who wants to break into Data Science, Data Analysis, BI Development, Data Engineering or ML / AI Engineering. No background needed.</b></p>
 
 <p align="center">
 <a href="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/stargazers"><img src="https://img.shields.io/github/stars/Moataz-Elmesmary/Data-Science-Roadmap?style=for-the-badge&color=d6127e" alt="Stars"></a>
@@ -22,11 +22,10 @@
 </p>
 
 > [!TIP]
-> **New in 2026: an [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, compare what you know with real job posts in Egypt, company by company, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
+> **New in 2026: an [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
 
 <p align="center">
 <a href="#-choose-your-route">Routes</a> •
-<a href="#-what-companies-in-egypt-ask-for">Job market 🆕</a> •
 <a href="#-beginner-">Beginner</a> •
 <a href="#-intermediate-">Intermediate</a> •
 <a href="#-advanced-">Advanced</a> •
@@ -105,37 +104,6 @@ On the [interactive roadmap](https://moataz-elmesmary.github.io/Data-Science-Roa
 
 :bell: For DataCamp courses, the [GitHub Student Developer Pack](https://education.github.com/pack) gives you free months. <br> <i>If you already used it, don't hesitate to contact us for an account with free access. :hibiscus:</i><br>
 :bell: Most Coursera courses can be **audited for free**: open the course and choose "Audit" in the enrolment dialog.
-
-## 🇪🇬 What companies in Egypt ask for
-
-There is no single list. Every company runs its own stack, so this section counts real posts instead of guessing: **56 job posts from 31 companies hiring in Egypt**, dated February to December 2026 and read in full from their own hiring pages. The number after each tool is how many companies name it, whether required, a plus or one option of several.
-
-| Role | Sample | Tools named most often | Named by fewer |
-| --- | --- | --- | --- |
-| **Data Analyst** | 7 companies, 7 posts | SQL 6 · Power BI 6 · Tableau 6 · Looker 6 · Python 5 · Data modelling / warehouse 4 · Statistics 4 · R 3 · A/B testing 3 | 8 more |
-| **BI Developer** | 3 companies, 6 posts | SQL 3 · Power BI 3 · Data modelling / warehouse 3 · Excel 2 · DAX 2 · Power Query (M) 2 · Oracle 2 · ETL / data pipelines 2 | 7 more |
-| **Data Engineer** | 12 companies, 16 posts | SQL 11 · Python 11 · ETL / data pipelines 11 · Data modelling / warehouse 10 · Spark 8 · Kafka 8 · Airflow 8 · Databricks 7 · BigQuery 6 · Azure 6 · Scala / Java 5 · MongoDB / NoSQL 5 · Snowflake 5 · AWS 5 · Google Cloud 5 · Kubernetes 5 · CI/CD 5 · Prefect / Dagster 4 · dbt 4 · Docker 4 | 30 more |
-| **Data Scientist** | 5 companies, 8 posts | Python 5 · Google Cloud 4 · Statistics 4 · MLOps 4 · SQL 3 · Spark 3 · AWS 3 · Azure 3 · PyTorch 3 · TensorFlow 3 | 15 more |
-| **AI / ML Engineer** | 16 companies, 19 posts | Python 16 · LLMs / GenAI 13 · CI/CD 9 · RAG / vector search 9 · AI agents 9 · Azure 8 · PyTorch 8 · AWS 7 · MLOps 7 · LangChain / LangGraph 7 · LLM APIs 7 · SQL 6 · Git 6 · TensorFlow 6 · NLP 6 · ETL / data pipelines 5 · Google Cloud 5 · Docker 5 · Kubernetes 5 | 23 more |
-
-**Same title, different job.** Six data engineering posts from the sample:
-
-| Post | Years | Tools it names |
-| --- | --- | --- |
-| [Sana Commerce, Senior Data Engineer - Alexandria](https://jobs.smartrecruiters.com/SanaCommerce/744000137625569-senior-data-engineer-alexandria) | 5+ | SQL, Python, ETL / data pipelines, Data modelling / warehouse, Spark, Databricks, Azure, LLMs / GenAI, LLM APIs |
-| [Yassir, Mid/Senior Data Engineer](https://jobs.lever.co/Yassir/4b844e49-adca-4412-b7b1-a7cd44bb0dc3) | not stated | SQL, Python, Scala / Java, Looker, MongoDB / NoSQL, ETL / data pipelines, Data modelling / warehouse, Spark, Airflow, Prefect / Dagster, dbt, BigQuery, Google Cloud, Docker, Kubernetes, Terraform |
-| [Bosta, Senior Data Engineer](https://jobs.lever.co/Bosta/002239d4-d595-468f-8a2b-de9b6f3ff549) | 4+ | SQL, Python, Tableau, Metabase, MongoDB / NoSQL, Kafka, Flink, Iceberg / Delta, Airflow, Prefect / Dagster, Airbyte, dbt, Databricks, Snowflake, BigQuery, Redshift, CI/CD, Terraform, LLMs / GenAI, RAG / vector search, AI agents |
-| [SSC HR Solutions, Senior Data Engineer (Spark)](https://jobs.workable.com/view/ebiTsaxBRv8FMPYFWgkh32/remote-senior-data-engineer-%28spark%29-in-cairo-at-ssc-hr-solutions) | not stated | ETL / data pipelines, Data modelling / warehouse, Spark, Iceberg / Delta |
-| [Optasia, Data Engineer, Fintech](https://jobs.workable.com/view/bLGpA5JgXMvsyviLrFAcWf/hybrid-data-engineer%2C-fintech-in-cairo-at-optasia) | 2–3 | SQL, Python, MongoDB / NoSQL, ETL / data pipelines, Data modelling / warehouse, Spark, Kafka, Airflow, NiFi, AWS, Kubernetes, CI/CD, Terraform |
-| [Nawy Real Estate, Data Engineer](https://jobs.workable.com/view/5ZxyHXxuGsop5ycdWZLUFo/hybrid-data-engineer-in-maadi-at-nawy-real-estate) | 1+ | SQL, Python, ETL / data pipelines, Data modelling / warehouse, Spark, Kafka, Flink, AWS, Azure, Google Cloud |
-
-How to use it:
-- **Learn what carries over first**: SQL, Python, data modelling, and one BI tool or one cloud. Analyst posts that name a BI tool offer a choice of Power BI, Tableau or Looker, and several engineering posts accept AWS, Azure or Google Cloud.
-- **Then learn one company's stack.** Pick the companies you want, open their posts and prepare for those tools.
-- See all 56 posts with links, and compare them with what you know, in the [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/#check).
-
-> [!NOTE]
-> **Limits of this sample.** LinkedIn, Wuzzuf and Bayt block automated reading, so their posts are missing, along with most banks and telecoms. Senior roles are over-represented, and BI Developer rests on only 3 companies. Posts close quickly, so some links will expire. Found a good post? Add it to `docs/market.js`.
 
 ## Legend
 * :video_camera: / 📹 Video content
@@ -650,13 +618,13 @@ Books (📕 [The Data Analysis Workshop](https://drive.google.com/file/d/1BjKsff
 ### 📌 BI Developer Recommendations 🆕
 <i>A BI developer builds the whole chain: load the data (ETL), model it, and serve trusted reports.</i><br>
 
-**1. SQL Server & T-SQL**: window functions, CTEs, stored procedures, indexing. Some companies use Oracle PL/SQL instead.<br>
+**1. SQL Server & T-SQL**: window functions, CTEs, stored procedures, indexing.<br>
 **2. Data modelling**: star schema, facts & dimensions, slowly changing dimensions ([Kimball techniques](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/)).<br>
 **3. Power BI in depth**<br>
 &emsp;&emsp;&emsp;📕 [SQLBI](https://www.sqlbi.com/) <i>the reference for DAX and data modelling.</i> | 📕 [DAX Guide](https://dax.guide/)<br>
 &emsp;&emsp;&emsp;📕 [Power Query M language](https://learn.microsoft.com/en-us/powerquery-m/)<br>
 &emsp;&emsp;&emsp;📹 [Guy in a Cube](https://www.youtube.com/@GuyInACube/featured)<br>
-**4. The rest of the Microsoft BI stack**, for companies that run it<br>
+**4. The rest of the Microsoft BI stack**<br>
 &emsp;&emsp;&emsp;📕 [SSIS: Integration Services](https://learn.microsoft.com/en-us/sql/integration-services/sql-server-integration-services) | (Ar) 📹 [SSIS playlist](https://www.youtube.com/playlist?list=PLgOQg5m1pmp84jmXHGNWWYuU3m4bNCmfs)<br>
 &emsp;&emsp;&emsp;📕 [SSAS Tabular: Analysis Services](https://learn.microsoft.com/en-us/analysis-services/) | 📕 [SSRS: paginated reports](https://learn.microsoft.com/en-us/sql/reporting-services/create-deploy-and-manage-mobile-and-paginated-reports)<br>
 &emsp;&emsp;&emsp;(Ar) 📕 [ITI Business Intelligence track materials](https://github.com/Moataz-Elmesmary/ITI-Business-Intelligence-Development)<br>
@@ -669,14 +637,14 @@ Books (📕 [The Data Analysis Workshop](https://drive.google.com/file/d/1BjKsff
 ### 📌 [Data Engineering](https://youtu.be/qWru-b6m030) Recommendations
 <img align="right" width="150" height="150" src="https://github.com/Moataz-Elmesmary/Data-Science-Roadmap/assets/92026137/aafc7a10-a8a1-4204-a9f4-9b8cefccf718">
 
-<i>Stacks differ from company to company. Learn the ideas in this order, then swap in the tools your target company names.</i><br>
+<i>The core ideas and tools, in the order to learn them.</i><br>
 
 **1. Linux, Bash & Docker**: you will live in a terminal and ship everything in containers.<br>
 &emsp;&emsp;&emsp;📕 [Linux Journey](https://linuxjourney.com/) | 📕 [The Missing Semester (MIT)](https://missing.csail.mit.edu/)<br>
 &emsp;&emsp;&emsp;📹 [Docker for beginners - TechWorld with Nana](https://www.youtube.com/watch?v=3c-iBn73dDE) | 📕 [Docker get started](https://docs.docker.com/get-started/) | 📕 [Docker Compose](https://docs.docker.com/compose/)<br>
 &emsp;&emsp;&emsp;📹 [Kubernetes for beginners - TechWorld with Nana](https://www.youtube.com/watch?v=X48VuDVv0do) <i>(later, for the edge)</i><br>
 **2. SQL, data modelling & warehousing**: star schema, SCDs, partitioning ([Data Warehouse Concepts](https://www.coursera.org/learn/dwdesign)).<br>
-**3. One cloud: Azure, AWS or Google Cloud.** Companies differ, so pick the one your target companies use<br>
+**3. One cloud: Azure, AWS or Google Cloud.** Learn one deeply<br>
 &emsp;&emsp;&emsp;📕 [Azure Data Fundamentals DP-900](https://learn.microsoft.com/en-us/credentials/certifications/azure-data-fundamentals/) → [Azure Data Factory](https://learn.microsoft.com/en-us/azure/data-factory/) → [Fabric Data Engineer DP-700](https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/)<br>
 &emsp;&emsp;&emsp;📕 AWS: [Skill Builder](https://skillbuilder.aws/) · [Data Engineer Associate](https://aws.amazon.com/certification/certified-data-engineer-associate/) &emsp; GCP: [Cloud Skills Boost](https://www.cloudskillsboost.google/) · [BigQuery](https://cloud.google.com/bigquery/docs)<br>
 &emsp;&emsp;&emsp;📕 [Terraform tutorials](https://developer.hashicorp.com/terraform/tutorials) <i>infrastructure as code.</i><br>

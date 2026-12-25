@@ -6,7 +6,7 @@ Free Self-Learning Roadmap from A to Z for anyone interested in breaking into th
 📌Interactive version (English & Arabic): https://moataz-elmesmary.github.io/Data-Science-Roadmap/
 
 It provides :
-- 6 career routes: Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer, AI Engineer, plus real job posts in Egypt, company by company.
+- 6 career routes: Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer, AI Engineer.
 - Best resources (En/Ar)
 - Best Books (All Free!)
 - Most recommended Lectures/Courses by well-known seniors/professors.
