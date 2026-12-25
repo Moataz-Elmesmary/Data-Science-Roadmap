@@ -14,15 +14,15 @@
 </p>
 
 <p align="center">
-<a href="https://moataz-elmesmary.github.io/Data-Science-Roadmap/"><img src="https://img.shields.io/badge/%F0%9F%97%BA%EF%B8%8F%20Open%20the%20interactive%20roadmap-English%20%7C%20%D8%B9%D8%B1%D8%A8%D9%8A-d6127e?style=for-the-badge" alt="Open the interactive roadmap"></a>
+<a href="https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html"><img src="https://img.shields.io/badge/%F0%9F%97%BA%EF%B8%8F%20Open%20the%20interactive%20roadmap-English%20%7C%20%D8%B9%D8%B1%D8%A8%D9%8A-d6127e?style=for-the-badge" alt="Open the interactive roadmap"></a>
 </p>
 
 <p align="center">
-<a href="https://moataz-elmesmary.github.io/Data-Science-Roadmap/"><img src="docs/assets/preview.jpg" width="100%" alt="The interactive roadmap: a black hole with the title Data Science Roadmap 2026"></a>
+<a href="https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html"><img src="docs/assets/preview.jpg" width="100%" alt="The interactive roadmap: a black hole with the title Data Science Roadmap 2026"></a>
 </p>
 
 > [!TIP]
-> **New in 2026: an [interactive version](https://moataz-elmesmary.github.io/Data-Science-Roadmap/)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
+> **New in 2026: an [interactive version](https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html)** of this roadmap. Pick a career route (Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer or AI Engineer), travel the road of planets toward the black hole, turn each topic you finish into a star, and search or filter all 360+ resources by Arabic, free or new. Works in English and Arabic, on phone and desktop.
 
 <p align="center">
 <a href="#-choose-your-route">Routes</a> •
@@ -100,7 +100,7 @@ You don't need everything. Follow the route for the job you want (times are roug
 | **ML Engineer** | Workspace → Linux & Docker → Python → pandas → SQL → Math for ML → ML → Feature engineering → Deep learning → PyTorch → Deployment → MLOps → Cloud | ~12 months |
 | **AI Engineer** 🆕 | Workspace → Linux & Docker → Python → pandas → Math for ML → ML → Deep learning → PyTorch → NLP & transformers → LLMs → RAG, agents & evals → Deployment → MLOps | ~12 months |
 
-On the [interactive roadmap](https://moataz-elmesmary.github.io/Data-Science-Roadmap/) each route is a map you can tick off as you go.
+On the [interactive roadmap](https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html) each route is a map you can tick off as you go.
 
 :bell: For DataCamp courses, the [GitHub Student Developer Pack](https://education.github.com/pack) gives you free months. <br> <i>If you already used it, don't hesitate to contact us for an account with free access. :hibiscus:</i><br>
 :bell: Most Coursera courses can be **audited for free**: open the course and choose "Audit" in the enrolment dialog.
@@ -478,7 +478,7 @@ APIs <br>
 &emsp;&emsp;&emsp;🎥 [End-to-End ML Project with Docker, GitHub Actions and Deployment](https://www.youtube.com/watch?v=MJ1vWb1rGwM)<br>
 &emsp;&emsp;&emsp;💻 [12 free Data Science projects to practise Python and pandas (solve interactively online)](https://www.datawars.io/articles/12-free-data-science-projects-to-practice-python-and-pandas)<br>
 
-> 🆕 **A portfolio that gets interviews in 2026:** 2–3 projects on *your own* question and data (not Titanic), each with a clear README, a live demo (Streamlit / Gradio on Hugging Face Spaces) and a short write-up of what you found and what you'd do next. Every topic on the [interactive roadmap](https://moataz-elmesmary.github.io/Data-Science-Roadmap/) suggests a small project to build.
+> 🆕 **A portfolio that gets interviews in 2026:** 2–3 projects on *your own* question and data (not Titanic), each with a clear README, a live demo (Streamlit / Gradio on Hugging Face Spaces) and a short write-up of what you found and what you'd do next. Every topic on the [interactive roadmap](https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html) suggests a small project to build.
 
 ***
 <h3>📌 Common Tools ⤵️</h3><br>

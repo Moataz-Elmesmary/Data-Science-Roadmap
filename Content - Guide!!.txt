@@ -3,7 +3,7 @@ A complete guide to (Data Science, ML, AI Engineering, Data Analysis and Data En
 Free Self-Learning Roadmap from A to Z for anyone interested in breaking into this field!
 
 📌Roadmap: https://github.com/Moataz-Elmesmary/Data-Science-Roadmap
-📌Interactive version (English & Arabic): https://moataz-elmesmary.github.io/Data-Science-Roadmap/
+📌Interactive version (English & Arabic): https://raw.githack.com/Moataz-Elmesmary/Data-Science-Roadmap/roadmap-2026/docs/index.html
 
 It provides :
 - 6 career routes: Data Scientist, Data Analyst, BI Developer, Data Engineer, ML Engineer, AI Engineer.
