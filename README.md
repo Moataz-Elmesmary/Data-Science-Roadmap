@@ -194,7 +194,7 @@ Note: it's already mentioned in the above probability course <br>
 
 **13. Python Regular Expression**<br>
         &emsp;&emsp;&emsp;📕 [Tutorial](https://www.datacamp.com/community/tutorials/python-regular-expression-tutorial)<br>
-        &emsp;&emsp;&emsp;📹 [Regular Expressions by Corey - YouTube](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs)<br>
+        &emsp;&emsp;&emsp;📹 [Regular Expressions by Corey - YouTube](https://www.youtube.com/watch?v=K8L6KVGG-7o)<br>
         &emsp;&emsp;&emsp;📹 [Arabic Course - Elzero](https://www.youtube.com/playlist?list=PLDoPjvoNmBAyE_gei5d18qkfIe-Z8mocs) *starting from the 95th video.* <br>
 
 **14. Time Series Analysis**<br>
@@ -326,12 +326,12 @@ Deep Learning - MIT](http://introtodeeplearning.com/?fbclid=IwAR35rIygYlCn84DV7m
         &emsp;&emsp;&emsp;📹 [Specialization - Coursera](https://www.coursera.org/specializations/natural-language-processing)<br>
         &emsp;&emsp;&emsp;📹 [Arabic - Ahmed El Sallab](https://www.youtube.com/playlist?list=PLxmZ0b-n395VxzEUL8-Dy257zSqYZe4yU)<br>
         &emsp;&emsp;&emsp;📹 [Stanford CS224N Lectures - Winter 2021- YouTube](https://www.youtube.com/playlist?app=desktop&list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4&si=k91y-bepIiPjHMrj&fbclid=IwAR2h6KcYboHCjG9YBIEB08srgYSesqZ5UHXr0ni8yxOqrxNV3-_TGxq0Csg)<br>
-        &emsp;&emsp;&emsp;📹 [Stanford XCS224U Lectures - Spring 2021- YouTube](https://www.youtube.com/playlist?app=desktop&list=PLoROMvodv4rMFqRtEuo6SGjY4XbRIVRd4&si=k91y-bepIiPjHMrj&fbclid=IwAR2h6KcYboHCjG9YBIEB08srgYSesqZ5UHXr0ni8yxOqrxNV3-_TGxq0Csg)<br>
+        &emsp;&emsp;&emsp;📹 [Stanford XCS224U Lectures - Spring 2021- YouTube](https://www.youtube.com/playlist?list=PLoROMvodv4rPt5D0zs3YhbWSZA8Q_DyiJ)<br>
         &emsp;&emsp;&emsp;📹 [Introduction to Natural Language Processing in Python](https://www.datacamp.com/courses/natural-language-processing-fundamentals-in-python)<br>
 &emsp;🔸*LLMS [What`s Large Language Model](https://www.snowflake.com/guides/what-large-language-model-and-what-can-llms-do-data-science)?* <br>
         &emsp;&emsp;&emsp;📹 [Generative AI for Everyone (Andrew Nj) - Coursera](https://www.coursera.org/learn/generative-ai-for-everyone?utm_campaign=genai4e-launch&utm_medium=institutions&utm_source=deeplearning-ai#modules)🆕<br>
         &emsp;&emsp;&emsp;📹 [Generative AI with LLMs](https://www.deeplearning.ai/courses/generative-ai-with-llms/)<br>
-        &emsp;&emsp;&emsp;📹 [Stanford CS236: Deep Generative Models I 2023 - YouTube](https://www.deeplearning.ai/courses/generative-ai-with-llms/)<br>
+        &emsp;&emsp;&emsp;📹 [Stanford CS236: Deep Generative Models I 2023 - YouTube](https://www.youtube.com/playlist?list=PLoROMvodv4rPOWA-omMM6STXaWW4FvJT8)<br>
         &emsp;&emsp;&emsp;📹 [Stanford CS25 - Transformers United 2023 - YouTube](https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM)<br>
         &emsp;&emsp;&emsp;📹 [Recent Advances on Foundation Models - Winter 2024 - University of Waterloo](https://cs.uwaterloo.ca/~wenhuche/teaching/cs886/)<br>
         &emsp;&emsp;&emsp;📹 [Understanding LLMs Foundations and Safety UC Berkeley - Spring 2024 - YouTube](https://www.youtube.com/playlist?list=PLJ66BAXN6D8H_gRQJGjmbnS5qCWoxJNfe)<br>
